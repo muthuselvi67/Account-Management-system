@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 import { useEffect, useState } from 'react';
 import {
   Plus,
@@ -14,11 +13,6 @@ import {
 
 const API_URL =
   'http://localhost/account-management-system/backend/api/projects/index.php';
-=======
-import { useState, useEffect } from 'react';
-import ViewModal from '../components/ViewModal';
-import { Search, Plus, FolderKanban, FolderCheck, Users, Calendar, ArrowRight, X, Trash2, CheckCircle2 } from 'lucide-react';
->>>>>>> 5db2cfd (Update project)
 
 export default function Projects() {
   const [projectsList, setProjectsList] = useState([]);
