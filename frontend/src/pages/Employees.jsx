@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import ViewModal from '../components/ViewModal';
-import { Search, Plus, MoreVertical, Edit2, Trash2, FileText, Download, RefreshCw, UserX, Eye, UserCheck, User, Mail, Building, Briefcase, Shield, Calendar, DollarSign, Phone, Check, X } from 'lucide-react';
+import { Search, Plus, MoreVertical, Edit2, Trash2, FileText, Download, UserX, Eye, UserCheck, User, Mail, Building, Briefcase, Shield, Calendar, DollarSign, Phone, Check, X , Save } from 'lucide-react';
 
 export default function Employees() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -218,67 +218,72 @@ Status       : ${emp.status}
   });
 
   return (
-    <div className="space-y-4 pb-8">
-
-
-      {/* Filters and Actions */}
-      <div className="flex flex-col xl:flex-row justify-between items-center gap-4">
-        <div className="flex flex-col sm:flex-row items-center gap-4 w-full xl:w-auto flex-1">
-          <div className="relative w-full sm:max-w-sm">
-            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
-              <Search size={18} />
+    <div className="space-y-6 pb-8">
+      {/* Page Header Card */}
+      <div className="animate-fade-in-up">
+        <div className="group p-[1.5px] rounded-2xl animated-violet-border shadow-md shadow-violet-500/10 hover:shadow-xl hover:shadow-violet-500/15 hover:-translate-y-0.5 transition-all duration-300">
+          <div className="rounded-[14.5px] bg-white dark:bg-zinc-900 p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div>
+              <h1 className="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-3">
+                <div className="p-2.5 bg-violet-100 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400 group-hover:bg-violet-600 group-hover:text-white group-hover:scale-110 group-hover:-rotate-6 group-hover:shadow-lg group-hover:shadow-violet-500/30 rounded-xl transition-all duration-300">
+                  <User size={22} className="animate-icon-float transition-colors duration-300" />
+                </div>
+                Employee Management
+              </h1>
+              <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">Manage employee records, roles, and salary details.</p>
             </div>
-            <input
-              type="text"
-              className="input-field pl-10"
-              placeholder="Search employees..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-            />
+            <button className="btn-primary flex items-center justify-center gap-2 shrink-0 whitespace-nowrap group/btn active:scale-95 shadow-violet-500/25" onClick={() => {
+              setEditingEmployeeId(null);
+              setNewEmployee({ id: '', name: '', email: '', department: '', position: '', role: '', joined: '', salary: '' });
+              setIsModalOpen(true);
+            }}>
+              <Plus size={18} className="transition-transform duration-300 group-hover/btn:rotate-90" />
+              <span>Add Employee</span>
+            </button>
           </div>
-
-          <div className="flex gap-3 w-full sm:w-auto">
-            <select className="input-field py-2 w-full sm:w-auto" value={departmentFilter} onChange={(e) => setDepartmentFilter(e.target.value)}>
-              <option value="all">All Departments</option>
-              <option value="Administration">Administration</option>
-              <option value="HR">HR</option>
-              <option value="Training">Training</option>
-              <option value="Development">Development</option>
-            </select>
-            <select className="input-field py-2 w-full sm:w-auto" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
-              <option value="all">All Status</option>
-              <option value="Active">Active</option>
-              <option value="Inactive">Inactive</option>
-            </select>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-3 w-full xl:w-auto justify-end">
-          <button className="px-4 py-2 bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 dark:bg-dark-800 dark:border-dark-700 dark:text-slate-300 dark:hover:bg-dark-700 rounded-xl transition-all duration-200 shadow-sm flex items-center justify-center gap-2 font-medium text-sm" onClick={() => {
-            setSearchTerm('');
-            setDepartmentFilter('all');
-            setStatusFilter('all');
-          }}>
-            <RefreshCw size={16} />
-            <span>Refresh</span>
-          </button>
-          <button className="btn-primary flex items-center justify-center gap-2" onClick={() => {
-            setEditingEmployeeId(null);
-            setNewEmployee({ id: '', name: '', email: '', department: '', position: '', role: '', joined: '', salary: '' });
-            setIsModalOpen(true);
-          }}>
-            <Plus size={18} />
-            <span>Add Employee</span>
-          </button>
         </div>
       </div>
 
-      {/* Employees Table */}
-      <div className="bg-white dark:bg-dark-800 rounded-2xl shadow-sm border-t-4 border-t-[#8b5cf6] overflow-hidden">
-        <div className="overflow-x-auto">
+      {/* Unified Filters & Employees Table Card */}
+      <div className="animate-fade-in-up anim-delay-100">
+        <div className="p-[1.5px] rounded-2xl animated-violet-border shadow-md shadow-violet-500/10 hover:shadow-lg transition-all duration-300">
+          <div className="rounded-[14.5px] bg-white dark:bg-zinc-900 overflow-hidden">
+            {/* Filters and Search */}
+            <div className="px-5 py-4 border-b border-slate-200/80 dark:border-dark-700 bg-slate-50/40 dark:bg-zinc-900/50 flex flex-col lg:flex-row items-stretch lg:items-center gap-3">
+              <div className="relative flex-1">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-violet-500/70">
+                  <Search size={18} />
+                </div>
+                <input
+                  type="text"
+                  className="w-full pl-10 pr-4 py-2.5 bg-white dark:bg-dark-800/80 border-[1.5px] border-violet-300/90 dark:border-violet-500/40 hover:border-violet-400 focus:border-violet-600 focus:ring-2 focus:ring-violet-500/20 focus:outline-none rounded-xl text-sm text-slate-800 dark:text-white placeholder-slate-400 transition-all duration-200"
+                  placeholder="Search employees by name, ID, email, or role..."
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                />
+              </div>
+
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+                <select className="px-3.5 py-2.5 w-full sm:w-44 bg-white dark:bg-dark-800/80 border-[1.5px] border-violet-300/90 dark:border-violet-500/40 hover:border-violet-400 focus:border-violet-600 focus:ring-2 focus:ring-violet-500/20 focus:outline-none rounded-xl text-sm text-slate-800 dark:text-white transition-all duration-200 cursor-pointer" value={departmentFilter} onChange={(e) => setDepartmentFilter(e.target.value)}>
+                  <option value="all">All Departments</option>
+                  <option value="Administration">Administration</option>
+                  <option value="HR">HR</option>
+                  <option value="Training">Training</option>
+                  <option value="Development">Development</option>
+                </select>
+                <select className="px-3.5 py-2.5 w-full sm:w-36 bg-white dark:bg-dark-800/80 border-[1.5px] border-violet-300/90 dark:border-violet-500/40 hover:border-violet-400 focus:border-violet-600 focus:ring-2 focus:ring-violet-500/20 focus:outline-none rounded-xl text-sm text-slate-800 dark:text-white transition-all duration-200 cursor-pointer" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
+                  <option value="all">All Status</option>
+                  <option value="Active">Active</option>
+                  <option value="Inactive">Inactive</option>
+                </select>
+              </div>
+            </div>
+
+            {/* Employees Table */}
+            <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="text-slate-500 dark:text-slate-400 text-xs uppercase tracking-wider border-b border-slate-200 dark:border-dark-700">
+              <tr className="bg-violet-50/90 dark:bg-violet-900/25 text-violet-700 dark:text-violet-300 text-xs uppercase tracking-wider border-b border-violet-200/80 dark:border-violet-500/20">
                 <th className="px-6 py-4 font-bold">Employee</th>
                 <th className="px-6 py-4 font-bold">Employee ID</th>
                 <th className="px-6 py-4 font-bold">Department</th>
@@ -288,10 +293,10 @@ Status       : ${emp.status}
                 <th className="px-6 py-4 font-bold text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200 dark:divide-dark-700">
+            <tbody className="divide-y divide-violet-100/80 dark:divide-dark-700">
               {filteredEmployees.length > 0 ? (
                 filteredEmployees.map((emp, idx) => (
-                  <tr key={idx} className="hover:bg-slate-50/50 dark:hover:bg-dark-800/50 transition-colors">
+                  <tr key={idx} className={`${idx % 2 === 0 ? 'bg-white dark:bg-zinc-900' : 'bg-violet-100/60 dark:bg-violet-950/35'} hover:bg-violet-100 dark:hover:bg-violet-900/45 transition-colors`}>
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
                         <div className="w-10 h-10 rounded-full bg-[#8b5cf6] text-white flex items-center justify-center font-bold text-sm shadow-sm">
@@ -353,10 +358,10 @@ Status       : ${emp.status}
                 ))
               ) : (
                 <tr>
-                  <td colSpan="5" className="px-6 py-16 text-center">
+                  <td colSpan="7" className="px-6 py-16 text-center">
                     <div className="flex flex-col items-center justify-center">
-                      <div className="w-16 h-16 bg-slate-100 dark:bg-dark-800/50 rounded-full flex items-center justify-center mb-4">
-                        <svg className="w-8 h-8 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <div className="w-16 h-16 bg-violet-100 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400 rounded-full flex items-center justify-center mb-4 shadow-sm shadow-violet-500/15">
+                        <svg className="w-8 h-8 animate-icon-float" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
                         </svg>
                       </div>
@@ -380,15 +385,15 @@ Status       : ${emp.status}
               )}
             </tbody>
           </table>
+            </div>
+          </div>
         </div>
-
-
       </div>
 
       {/* Add/Edit Employee Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4 animate-fade-in">
-          <div className="bg-white dark:bg-zinc-950 rounded-2xl shadow-2xl w-full max-w-3xl overflow-hidden flex flex-col max-h-[90vh]">
+          <div className="bg-white dark:bg-zinc-950 rounded-2xl shadow-2xl w-full max-w-3xl overflow-hidden flex flex-col max-h-[90vh] animate-scale-in border border-violet-200/60 dark:border-violet-500/20">
             <div className="px-8 py-6 border-b border-slate-100 dark:border-dark-800 flex justify-between items-start bg-white dark:bg-zinc-950">
               <div>
                 <h2 className="text-xl font-bold text-slate-900 dark:text-white">
@@ -398,7 +403,7 @@ Status       : ${emp.status}
                   {editingEmployeeId ? 'Update the details and roles for this employee.' : 'Fill in the details to register a new employee.'}
                 </p>
               </div>
-              <button onClick={() => { setIsModalOpen(false); setEditingEmployeeId(null); }} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors">
+              <button onClick={() => { setIsModalOpen(false); setEditingEmployeeId(null); }} className="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-500/15 hover:rotate-90 hover:scale-110 active:scale-90 transition-all duration-300">
                 <X size={20} />
               </button>
             </div>
@@ -410,14 +415,14 @@ Status       : ${emp.status}
                     <User size={16} className="text-violet-500" />
                     Employee ID
                   </label>
-                  <input type="text" className="w-full bg-white dark:bg-zinc-900 border border-slate-200 dark:border-dark-700 rounded-lg px-4 py-2.5 text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all" value={newEmployee.id} onChange={(e) => setNewEmployee({ ...newEmployee, id: e.target.value })} />
+                  <input type="text" placeholder="e.g. EMP-001" className="w-full bg-white dark:bg-zinc-900 border border-slate-200 dark:border-dark-700 rounded-lg px-4 py-2.5 text-sm font-medium text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all" value={newEmployee.id} onChange={(e) => setNewEmployee({ ...newEmployee, id: e.target.value })} />
                 </div>
                 <div className="space-y-2">
                   <label className="flex items-center gap-2 text-sm font-medium text-slate-700 dark:text-slate-300">
                     <User size={16} className="text-violet-500" />
                     Full Name
                   </label>
-                  <input type="text" className="w-full bg-white dark:bg-zinc-900 border border-slate-200 dark:border-dark-700 rounded-lg px-4 py-2.5 text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all" value={newEmployee.name} onChange={(e) => setNewEmployee({ ...newEmployee, name: e.target.value })} />
+                  <input type="text" placeholder="e.g. Rahul Sharma" className="w-full bg-white dark:bg-zinc-900 border border-slate-200 dark:border-dark-700 rounded-lg px-4 py-2.5 text-sm font-medium text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all" value={newEmployee.name} onChange={(e) => setNewEmployee({ ...newEmployee, name: e.target.value })} />
                 </div>
               </div>
               
@@ -427,7 +432,7 @@ Status       : ${emp.status}
                     <Mail size={16} className="text-violet-500" />
                     Email Address
                   </label>
-                  <input type="email" className="w-full bg-white dark:bg-zinc-900 border border-slate-200 dark:border-dark-700 rounded-lg px-4 py-2.5 text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all" value={newEmployee.email} onChange={(e) => setNewEmployee({ ...newEmployee, email: e.target.value })} />
+                  <input type="email" placeholder="e.g. rahul@learnlike.com" className="w-full bg-white dark:bg-zinc-900 border border-slate-200 dark:border-dark-700 rounded-lg px-4 py-2.5 text-sm font-medium text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all" value={newEmployee.email} onChange={(e) => setNewEmployee({ ...newEmployee, email: e.target.value })} />
                 </div>
                 <div className="space-y-2">
                   <label className="flex items-center gap-2 text-sm font-medium text-slate-700 dark:text-slate-300">
@@ -455,14 +460,14 @@ Status       : ${emp.status}
                     <Briefcase size={16} className="text-violet-500" />
                     Position
                   </label>
-                  <input type="text" className="w-full bg-white dark:bg-zinc-900 border border-slate-200 dark:border-dark-700 rounded-lg px-4 py-2.5 text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all" value={newEmployee.position} onChange={(e) => setNewEmployee({ ...newEmployee, position: e.target.value })} />
+                  <input type="text" placeholder="e.g. Senior Trainer" className="w-full bg-white dark:bg-zinc-900 border border-slate-200 dark:border-dark-700 rounded-lg px-4 py-2.5 text-sm font-medium text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all" value={newEmployee.position} onChange={(e) => setNewEmployee({ ...newEmployee, position: e.target.value })} />
                 </div>
                 <div className="space-y-2">
                   <label className="flex items-center gap-2 text-sm font-medium text-slate-700 dark:text-slate-300">
                     <Shield size={16} className="text-violet-500" />
                     System Role
                   </label>
-                  <input type="text" className="w-full bg-white dark:bg-zinc-900 border border-slate-200 dark:border-dark-700 rounded-lg px-4 py-2.5 text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all" value={newEmployee.role} onChange={(e) => setNewEmployee({ ...newEmployee, role: e.target.value })} />
+                  <input type="text" placeholder="e.g. Employee, HR, Admin" className="w-full bg-white dark:bg-zinc-900 border border-slate-200 dark:border-dark-700 rounded-lg px-4 py-2.5 text-sm font-medium text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all" value={newEmployee.role} onChange={(e) => setNewEmployee({ ...newEmployee, role: e.target.value })} />
                 </div>
               </div>
               
@@ -487,11 +492,11 @@ Status       : ${emp.status}
             </div>
             
             <div className="px-8 py-5 border-t border-slate-100 dark:border-dark-800 flex justify-end gap-4 bg-white dark:bg-zinc-950">
-              <button className="px-5 py-2.5 rounded-lg font-bold text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-dark-700 hover:bg-slate-50 dark:hover:bg-dark-800 transition-colors bg-white dark:bg-zinc-900" onClick={() => { setIsModalOpen(false); setEditingEmployeeId(null); }}>
+              <button className="px-5 py-2.5 rounded-lg font-bold text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-dark-700 hover:bg-slate-100 dark:hover:bg-dark-800 hover:border-slate-300 hover:-translate-y-0.5 active:scale-95 transition-all duration-200 bg-white dark:bg-zinc-900" onClick={() => { setIsModalOpen(false); setEditingEmployeeId(null); }}>
                 Cancel
               </button>
-              <button className="px-6 py-2.5 rounded-lg font-bold text-white bg-violet-600 hover:bg-violet-700 shadow-md shadow-violet-500/20 transition-all flex items-center gap-2" onClick={handleSaveEmployee}>
-                <Check size={18} />
+              <button className="group/save px-6 py-2.5 rounded-lg font-bold text-white bg-violet-600 hover:bg-violet-700 shadow-md shadow-violet-500/25 hover:shadow-lg hover:shadow-violet-500/35 hover:-translate-y-0.5 active:scale-95 transition-all duration-200 flex items-center gap-2" onClick={handleSaveEmployee}>
+                <Save size={18} className="transition-transform duration-200 group-hover/save:scale-110" />
                 {editingEmployeeId ? 'Save Changes' : 'Save Changes'}
               </button>
             </div>

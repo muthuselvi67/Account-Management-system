@@ -187,14 +187,14 @@ export default function GST() {
     <>
       <div style={{ position: 'fixed', inset: 0, zIndex: 9998, backgroundColor: 'rgba(15,15,30,0.65)', backdropFilter: 'blur(4px)' }} onClick={() => setIsModalOpen(false)} />
       <div style={{ position: 'fixed', top: '50%', left: '50%', transform: 'translate(-50%,-50%)', zIndex: 9999, width: 'min(30rem, calc(100vw - 2rem))' }}>
-        <div className="bg-white dark:bg-dark-900 rounded-2xl shadow-2xl w-full overflow-hidden max-h-[90vh] flex flex-col">
+        <div className="bg-white dark:bg-dark-900 rounded-2xl shadow-2xl w-full overflow-hidden max-h-[90vh] flex flex-col animate-scale-in">
           <div className="p-5 border-b border-slate-100 dark:border-dark-800 flex justify-between items-center">
             <h2 className="text-lg font-bold text-slate-800 dark:text-white">{editingId ? 'Edit GST Record' : 'Add GST Record'}</h2>
-            <button onClick={() => { setIsModalOpen(false); setEditingId(null); }} className="text-slate-400 hover:text-slate-600"><X size={20} /></button>
+            <button onClick={() => { setIsModalOpen(false); setEditingId(null); }} className="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-500/15 hover:rotate-90 hover:scale-110 active:scale-90 transition-all duration-300"><X size={20} /></button>
           </div>
           <div className="p-6 space-y-4 overflow-y-auto">
             <div>
-              <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Record ID (Optional)</label>
+              <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Record ID</label>
               <input type="text" className="input-field" value={newRecord.customId} onChange={(e) => setNewRecord({ ...newRecord, customId: e.target.value })} />
             </div>
             <div>
@@ -239,7 +239,7 @@ export default function GST() {
               <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Description</label>
               <textarea className="input-field resize-none h-16" value={newRecord.description} onChange={(e) => setNewRecord({ ...newRecord, description: e.target.value })}></textarea>
             </div>
-            <button onClick={handleSubmit} className="btn-primary w-full mt-2 py-2.5">Save GST Record</button>
+            <button onClick={handleSubmit} className="btn-primary w-full mt-2 py-2.5 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-violet-500/35 active:translate-y-0 active:scale-[0.98] transition-all duration-300">Save GST Record</button>
           </div>
         </div>
       </div>
@@ -247,98 +247,108 @@ export default function GST() {
   );
 
   return (
-    <div className="flex-1 space-y-6 animate-fade-in">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-800 dark:text-white flex items-center gap-3">
-            <Percent className="text-violet-600 dark:text-violet-400" size={28} />
-            GST Management
-          </h1>
-          <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">Track GST collected, paid, and filing records.</p>
+    <div className="flex-1 space-y-6">
+      <div className="animate-fade-in-up">
+        <div className="group p-[1.5px] rounded-2xl animated-violet-border shadow-md hover:shadow-xl hover:shadow-violet-500/15 transition-all duration-300">
+          <div className="rounded-[14.5px] bg-white dark:bg-zinc-900 p-5 sm:p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div>
+              <h1 className="text-2xl font-bold text-slate-800 dark:text-white flex items-center gap-3">
+                <div className="p-2.5 bg-violet-100 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400 group-hover:bg-violet-600 group-hover:text-white group-hover:scale-110 group-hover:-rotate-6 group-hover:shadow-lg group-hover:shadow-violet-500/30 rounded-xl transition-all duration-300">
+                  <Percent size={24} className="animate-icon-float transition-colors duration-300" />
+                </div>
+                GST Management
+              </h1>
+              <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">Track GST collected, paid, and filing records.</p>
+            </div>
+            <button onClick={() => {
+              setEditingId(null);
+              setNewRecord({ customId: '', type: '', gstin: '', invoiceNo: '', amount: '', gstRate: '', date: '', description: '' });
+              setIsModalOpen(true);
+            }} className="btn-primary group/btn flex items-center gap-2 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-violet-500/30 active:translate-y-0 active:scale-95 transition-all duration-300">
+              <span className="text-lg leading-none transition-transform duration-300 group-hover/btn:rotate-90">+</span> Add GST Record
+            </button>
+          </div>
         </div>
-        <button onClick={() => {
-          setEditingId(null);
-          setNewRecord({ type: '', gstin: '', invoiceNo: '', amount: '', gstRate: '', date: '', description: '' });
-          setIsModalOpen(true);
-        }} className="btn-primary flex items-center gap-2">
-          <span className="text-lg leading-none">+</span> Add GST Record
-        </button>
       </div>
 
-      {records.length === 0 ? (
-        <div className="glass-card p-12 text-center">
-          <div className="w-20 h-20 bg-violet-100 dark:bg-violet-900/30 rounded-full flex items-center justify-center mx-auto mb-4 text-violet-600 dark:text-violet-400">
-            <Percent size={40} />
+      <div className="animate-fade-in-up anim-delay-100">
+        <div className="p-[1.5px] rounded-2xl animated-violet-border shadow-md hover:shadow-xl hover:shadow-violet-500/15 transition-all duration-300">
+          <div className="rounded-[14.5px] bg-white dark:bg-zinc-900 overflow-hidden">
+            {records.length === 0 ? (
+              <div className="p-12 text-center">
+                <div className="w-20 h-20 bg-violet-100 dark:bg-violet-900/30 rounded-full flex items-center justify-center mx-auto mb-4 text-violet-600 dark:text-violet-400">
+                  <Percent size={40} className="animate-icon-float" />
+                </div>
+                <h3 className="text-lg font-bold text-slate-800 dark:text-white mb-2">No GST Records Found</h3>
+                <p className="text-slate-500 dark:text-slate-400 max-w-md mx-auto">No GST entries yet. Click the button above to add one.</p>
+              </div>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="bg-violet-50/90 dark:bg-violet-900/25 border-b border-violet-200/80 dark:border-violet-500/20">
+                      <th className="p-4 text-xs font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wider">ID</th>
+                      <th className="p-4 text-xs font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wider">Type</th>
+                      <th className="p-4 text-xs font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wider">GSTIN</th>
+                      <th className="p-4 text-xs font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wider">Invoice No.</th>
+                      <th className="p-4 text-xs font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wider">Taxable Amt</th>
+                      <th className="p-4 text-xs font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wider">GST Rate</th>
+                      <th className="p-4 text-xs font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wider">GST Amt</th>
+                      <th className="p-4 text-xs font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wider">Date</th>
+                      <th className="p-4 text-xs font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wider text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-violet-100/80 dark:divide-dark-800">
+                    {records.map((r, idx) => (
+                      <tr key={r.id} className={`${idx % 2 === 0 ? 'bg-white dark:bg-zinc-900' : 'bg-violet-100/60 dark:bg-violet-950/35'} hover:bg-violet-100 dark:hover:bg-violet-900/45 transition-colors`}>
+                        <td className="p-4">
+                          <span className="font-mono text-sm font-bold text-violet-700 dark:text-violet-400">{r.id}</span>
+                          <div className="text-[11px] text-slate-500">Added {r.addedAt}</div>
+                        </td>
+                        <td className="p-4 text-sm font-semibold text-slate-800 dark:text-slate-200">{r.type}</td>
+                        <td className="p-4 text-sm text-slate-600 dark:text-slate-400">{r.gstin || '-'}</td>
+                        <td className="p-4 text-sm text-slate-600 dark:text-slate-400">{r.invoiceNo || '-'}</td>
+                        <td className="p-4 font-bold text-slate-900 dark:text-white">₹{r.amount}</td>
+                        <td className="p-4">
+                          <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-violet-100 text-violet-700 dark:bg-violet-500/20 dark:text-violet-400">{r.gstRate}%</span>
+                        </td>
+                        <td className="p-4 font-bold text-emerald-600 dark:text-emerald-400">₹{r.gstAmount}</td>
+                        <td className="p-4 text-sm text-slate-600 dark:text-slate-400">{r.date}</td>
+                        <td className="p-4 text-right whitespace-nowrap">
+                          <button onClick={() => {
+                            const doc = generateGSTPDF(r);
+                            const url = doc.output('bloburl');
+                            setViewingRecord(r);
+                            setPreviewUrl(url);
+                          }} className="p-2 text-slate-400 hover:text-indigo-600 hover:bg-indigo-100/70 dark:hover:bg-indigo-900/30 hover:scale-110 active:scale-95 rounded-lg transition-all duration-200 inline-flex mr-1" title="View PDF"><Eye size={16} /></button>
+                          <button onClick={() => handleEdit(r)} className="p-2 text-slate-400 hover:text-violet-600 hover:bg-violet-100/70 dark:hover:bg-violet-900/30 hover:scale-110 active:scale-95 rounded-lg transition-all duration-200 inline-flex mr-1" title="Edit">
+                            <Edit2 size={16} />
+                          </button>
+                          <button onClick={() => handleDelete(r.id)} className="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 hover:scale-110 active:scale-95 hover-trash-wiggle rounded-lg transition-all duration-200 inline-flex" title="Delete">
+                            <Trash2 size={16} />
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </div>
-          <h3 className="text-lg font-bold text-slate-800 dark:text-white mb-2">No GST Records Found</h3>
-          <p className="text-slate-500 dark:text-slate-400 max-w-md mx-auto">No GST entries yet. Click the button above to add one.</p>
         </div>
-      ) : (
-        <div className="glass-card overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
-              <thead>
-                <tr className="bg-slate-50/50 dark:bg-dark-800/50 border-b border-slate-200 dark:border-dark-700">
-                  <th className="p-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">ID</th>
-                  <th className="p-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Type</th>
-                  <th className="p-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">GSTIN</th>
-                  <th className="p-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Invoice No.</th>
-                  <th className="p-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Taxable Amt</th>
-                  <th className="p-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">GST Rate</th>
-                  <th className="p-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">GST Amt</th>
-                  <th className="p-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Date</th>
-                  <th className="p-4 text-xs font-semibold text-slate-500 uppercase tracking-wider text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-dark-800">
-                {records.map((r) => (
-                  <tr key={r.id} className="hover:bg-slate-50/50 transition-colors">
-                    <td className="p-4">
-                      <span className="font-semibold text-slate-900 dark:text-white">{r.id}</span>
-                      <div className="text-[11px] text-slate-500">Added {r.addedAt}</div>
-                    </td>
-                    <td className="p-4 text-sm font-medium text-slate-700 dark:text-slate-300">{r.type}</td>
-                    <td className="p-4 text-sm text-slate-600 dark:text-slate-400">{r.gstin || '-'}</td>
-                    <td className="p-4 text-sm text-slate-600 dark:text-slate-400">{r.invoiceNo || '-'}</td>
-                    <td className="p-4 font-semibold text-slate-900 dark:text-white">₹{r.amount}</td>
-                    <td className="p-4">
-                      <span className="px-2.5 py-1 rounded-full text-xs font-medium bg-violet-100 text-violet-700 dark:bg-violet-500/20 dark:text-violet-400">{r.gstRate}%</span>
-                    </td>
-                    <td className="p-4 font-semibold text-emerald-600 dark:text-emerald-400">₹{r.gstAmount}</td>
-                    <td className="p-4 text-sm text-slate-600 dark:text-slate-400">{r.date}</td>
-                    <td className="p-4 text-right">
-                      <button onClick={() => {
-                        const doc = generateGSTPDF(r);
-                        const url = doc.output('bloburl');
-                        setViewingRecord(r);
-                        setPreviewUrl(url);
-                      }} className="p-2 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 rounded-lg transition-colors inline-flex mr-1" title="View PDF"><Eye size={16} /></button>
-                      <button onClick={() => handleEdit(r)} className="p-2 text-slate-400 hover:text-violet-600 hover:bg-violet-50 dark:hover:bg-violet-900/20 rounded-lg transition-colors inline-flex mr-1" title="Edit">
-                        <Edit2 size={16} />
-                      </button>
-                      <button onClick={() => handleDelete(r.id)} className="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors inline-flex" title="Delete">
-                        <Trash2 size={16} />
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
+      </div>
       {isModalOpen && createPortal(modal, document.body)}
       {deleteConfirmId && createPortal(
         <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4 animate-fade-in">
-          <div className="bg-white dark:bg-dark-900 rounded-2xl shadow-2xl w-full max-w-sm p-6 text-center">
+          <div className="bg-white dark:bg-dark-900 rounded-2xl shadow-2xl w-full max-w-sm p-6 text-center animate-scale-in">
             <div className="w-16 h-16 bg-violet-100 dark:bg-violet-900/30 rounded-full flex items-center justify-center mx-auto mb-4 text-violet-600 dark:text-violet-400">
-              <Trash2 size={32} />
+              <Trash2 size={32} className="animate-icon-float" />
             </div>
             <h3 className="text-xl font-bold text-slate-800 dark:text-white mb-2">Delete GST Record?</h3>
             <p className="text-slate-500 dark:text-slate-400 mb-6">Are you sure you want to delete this GST record? This action cannot be undone.</p>
             <div className="flex gap-3">
-              <button onClick={() => setDeleteConfirmId(null)} className="flex-1 btn-secondary py-2.5">Cancel</button>
-              <button onClick={confirmDelete} className="flex-1 btn-primary bg-violet-600 hover:bg-violet-700 py-2.5 border-0">Yes, Delete</button>
+              <button onClick={() => setDeleteConfirmId(null)} className="flex-1 btn-secondary py-2.5 hover:-translate-y-0.5 active:scale-95 transition-all duration-200">Cancel</button>
+              <button onClick={confirmDelete} className="flex-1 btn-primary bg-violet-600 hover:bg-violet-700 py-2.5 border-0 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-violet-500/30 active:scale-95 transition-all duration-200">Yes, Delete</button>
             </div>
           </div>
         </div>,
@@ -347,7 +357,7 @@ export default function GST() {
     
       {previewUrl && viewingRecord && createPortal(
         <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4 sm:p-6" onClick={() => { setPreviewUrl(null); setViewingRecord(null); }}>
-          <div className="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-5xl h-[90vh] flex flex-col overflow-hidden shadow-2xl" onClick={e => e.stopPropagation()}>
+          <div className="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-5xl h-[90vh] flex flex-col overflow-hidden shadow-2xl animate-scale-in" onClick={e => e.stopPropagation()}>
             <div className="flex items-center justify-between p-4 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shrink-0">
               <h2 className="text-lg font-bold text-slate-800 dark:text-white flex items-center gap-2">
                 <FileText size={20} className="text-violet-600" />
@@ -360,11 +370,11 @@ export default function GST() {
                     const safe = (viewingRecord.id || 'GST_Record').replace(/[^a-zA-Z0-9]/g, '_');
                     doc.save(`${safe}.pdf`);
                   }}
-                  className="flex items-center gap-2 bg-violet-600 hover:bg-violet-700 text-white px-5 py-2.5 rounded-xl transition-all shadow-sm font-medium text-sm"
+                  className="flex items-center gap-2 bg-violet-600 hover:bg-violet-700 text-white px-5 py-2.5 rounded-xl transition-all shadow-sm hover:-translate-y-0.5 hover:shadow-lg hover:shadow-violet-500/30 active:scale-95 font-medium text-sm"
                 >
                   <Download size={16} /> Download PDF
                 </button>
-                <button onClick={() => { setPreviewUrl(null); setViewingRecord(null); }} className="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 transition-colors">
+                <button onClick={() => { setPreviewUrl(null); setViewingRecord(null); }} className="p-2 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-500/15 hover:rotate-90 hover:scale-110 active:scale-90 transition-all duration-300">
                   <X size={20} />
                 </button>
               </div>
@@ -376,6 +386,6 @@ export default function GST() {
         </div>,
         document.body
       )}
-</div>
+    </div>
   );
 }

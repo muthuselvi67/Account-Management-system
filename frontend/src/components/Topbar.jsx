@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import {
   Menu,
   ArrowLeft,
@@ -13,6 +14,9 @@ import {
   Upload
 } from 'lucide-react';
 
+=======
+import { Menu, ArrowLeft, Sun, Moon, LogOut, User, Settings, Lock, X, Loader2, Upload } from 'lucide-react';
+>>>>>>> 5db2cfd (Update project)
 import { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 
@@ -26,8 +30,11 @@ export default function Topbar({
   const [showProfileModal, setShowProfileModal] = useState(false);
   const [isEditingProfile, setIsEditingProfile] = useState(false);
   const [isSavingProfile, setIsSavingProfile] = useState(false);
+<<<<<<< HEAD
   const [searchQuery, setSearchQuery] = useState('');
 
+=======
+>>>>>>> 5db2cfd (Update project)
   const [profileData, setProfileData] = useState({
     email: '',
     employeeId: '',
@@ -338,6 +345,7 @@ export default function Topbar({
 
   return (
     <>
+<<<<<<< HEAD
       {/* ============================== */}
       {/* TOPBAR */}
       {/* ============================== */}
@@ -345,23 +353,27 @@ export default function Topbar({
       <header className="h-20 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md border-b border-slate-200 dark:border-dark-700 px-6 flex items-center justify-between sticky top-0 z-30">
 
         {/* Left */}
+=======
+      <header className="h-20 bg-white/90 dark:bg-[#0d121f]/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800/80 px-6 flex items-center justify-between sticky top-0 z-30">
+>>>>>>> 5db2cfd (Update project)
         <div className="flex items-center gap-2 sm:gap-4">
 
           {/* Back */}
           <button
             onClick={() => navigate(-1)}
-            className="p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-dark-800 rounded-lg transition-colors"
+            className="group/back p-2.5 text-slate-500 hover:text-violet-600 hover:bg-violet-100/80 dark:text-slate-400 dark:hover:text-violet-300 dark:hover:bg-violet-900/30 hover:scale-105 active:scale-90 rounded-xl transition-all duration-200"
             title="Go Back"
           >
-            <ArrowLeft size={24} />
+            <ArrowLeft size={22} className="transition-transform duration-200 group-hover/back:-translate-x-1" />
           </button>
 
           {/* Sidebar */}
           <button
             onClick={toggleSidebar}
-            className="p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-dark-800 rounded-lg transition-colors"
+            className="sm:hidden p-2.5 text-slate-500 hover:text-violet-600 hover:bg-violet-100/80 dark:hover:bg-violet-900/30 hover:scale-105 active:scale-90 rounded-xl transition-all duration-200"
+            title="Toggle Sidebar"
           >
-            <Menu size={24} />
+            <Menu size={22} />
           </button>
 
           {/* Page Title */}
@@ -376,6 +388,7 @@ export default function Topbar({
           </div>
         </div>
 
+<<<<<<< HEAD
         {/* ============================== */}
         {/* SEARCH */}
         {/* ============================== */}
@@ -412,23 +425,40 @@ export default function Topbar({
 
           {/* Theme */}
           <button
+=======
+        <div className="flex items-center gap-3">
+          <button 
+>>>>>>> 5db2cfd (Update project)
             onClick={toggleTheme}
-            className="p-2 text-slate-500 hover:bg-slate-100 dark:text-amber-400 dark:hover:bg-dark-800 rounded-xl transition-colors"
+            className="group/theme p-2.5 text-slate-500 hover:text-violet-600 hover:bg-violet-100/80 dark:text-amber-400 dark:hover:bg-amber-500/15 hover:scale-110 active:scale-90 rounded-xl transition-all duration-300"
+            title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
           >
-            {isDark ? <Sun size={20} /> : <Moon size={20} />}
+            {isDark ? (
+              <Sun size={20} className="transition-transform duration-500 group-hover/theme:rotate-90" />
+            ) : (
+              <Moon size={20} className="transition-transform duration-300 group-hover/theme:-rotate-12" />
+            )}
           </button>
 
+<<<<<<< HEAD
           <div className="flex items-center pl-4 border-l border-slate-200 dark:border-dark-700">
 
+=======
+          <div className="flex items-center pl-4 border-l border-slate-200 dark:border-slate-800">
+>>>>>>> 5db2cfd (Update project)
             <div className="relative profile-dropdown-container flex items-center">
 
               {/* Profile Button */}
               <button
                 onClick={() => setIsProfileOpen(!isProfileOpen)}
-                className="flex items-center gap-3 focus:outline-none"
+                className="group/profile flex items-center gap-3 px-2.5 py-1.5 rounded-xl hover:bg-violet-50 dark:hover:bg-violet-900/25 active:scale-95 transition-all duration-200 focus:outline-none"
               >
+<<<<<<< HEAD
                 <div className="w-10 h-10 rounded-full bg-slate-100 dark:bg-dark-800 flex items-center justify-center text-slate-500 flex-shrink-0 overflow-hidden">
 
+=======
+                <div className="w-10 h-10 rounded-full bg-violet-100/80 dark:bg-slate-800 text-violet-600 dark:text-violet-400 group-hover/profile:bg-violet-600 group-hover/profile:text-white group-hover/profile:scale-105 group-hover/profile:shadow-md group-hover/profile:shadow-violet-500/30 flex items-center justify-center flex-shrink-0 overflow-hidden transition-all duration-300">
+>>>>>>> 5db2cfd (Update project)
                   {profileData.avatar ? (
                     <img
                       src={profileData.avatar}
@@ -436,13 +466,13 @@ export default function Topbar({
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    <User size={20} />
+                    <User size={20} className="transition-transform duration-300 group-hover/profile:scale-110" />
                   )}
 
                 </div>
 
                 <div className="hidden md:block text-left">
-                  <p className="text-sm font-bold text-slate-800 dark:text-white leading-tight uppercase">
+                  <p className="text-sm font-bold text-slate-800 dark:text-white group-hover/profile:text-violet-700 dark:group-hover/profile:text-violet-300 leading-tight uppercase transition-colors">
                     Admin
                   </p>
                 </div>
@@ -453,12 +483,18 @@ export default function Topbar({
               {/* ============================== */}
 
               {isProfileOpen && (
+<<<<<<< HEAD
                 <div className="absolute right-0 top-full mt-3 w-64 bg-white dark:bg-zinc-950 rounded-2xl shadow-xl border border-slate-100 dark:border-dark-700 overflow-hidden animate-fade-in z-50">
 
                   <div className="p-5 flex items-center gap-3 border-b border-slate-100 dark:border-dark-800">
 
                     <div className="w-12 h-12 rounded-full bg-slate-100 dark:bg-dark-800 flex items-center justify-center text-slate-500 flex-shrink-0 overflow-hidden">
 
+=======
+                <div className="absolute right-0 top-full mt-3 w-64 bg-white dark:bg-[#131826] rounded-2xl shadow-xl shadow-slate-200/50 dark:shadow-black/50 border border-violet-100 dark:border-slate-800 overflow-hidden animate-scale-in z-50">
+                  <div className="p-5 flex items-center gap-3 border-b border-slate-100 dark:border-slate-800">
+                    <div className="w-12 h-12 rounded-full bg-violet-100 dark:bg-violet-900/30 flex items-center justify-center text-violet-600 dark:text-violet-400 flex-shrink-0 overflow-hidden">
+>>>>>>> 5db2cfd (Update project)
                       {profileData.avatar ? (
                         <img
                           src={profileData.avatar}
@@ -489,44 +525,64 @@ export default function Topbar({
                         setIsProfileOpen(false);
                         setEditingData(profileData);
                       }}
-                      className="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-dark-800 rounded-xl transition-colors"
+                      className="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-violet-700 dark:hover:text-violet-300 hover:bg-violet-50 dark:hover:bg-violet-900/20 hover:translate-x-1 rounded-xl transition-all duration-200"
                     >
-                      <User size={18} className="text-slate-400" />
+                      <User size={18} className="text-violet-500" />
                       <span>My Profile</span>
                     </button>
 
                     {/* Settings */}
                     <button
+<<<<<<< HEAD
                       onClick={() => {
                         openSettings();
                         setIsProfileOpen(false);
                       }}
                       className="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-dark-800 rounded-xl transition-colors"
+=======
+                      onClick={() => { openSettings(); setIsProfileOpen(false); }}
+                      className="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-violet-700 dark:hover:text-violet-300 hover:bg-violet-50 dark:hover:bg-violet-900/20 hover:translate-x-1 rounded-xl transition-all duration-200"
+>>>>>>> 5db2cfd (Update project)
                     >
-                      <Settings size={18} className="text-slate-400" />
+                      <Settings size={18} className="text-violet-500" />
                       <span>Settings</span>
                     </button>
 
                     {/* Change Password */}
                     <button
+<<<<<<< HEAD
                       onClick={() => {
                         openSettings();
                         setIsProfileOpen(false);
                       }}
                       className="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-dark-800 rounded-xl transition-colors"
+=======
+                      onClick={() => { openSettings(); setIsProfileOpen(false); }}
+                      className="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-violet-700 dark:hover:text-violet-300 hover:bg-violet-50 dark:hover:bg-violet-900/20 hover:translate-x-1 rounded-xl transition-all duration-200"
+>>>>>>> 5db2cfd (Update project)
                     >
-                      <Lock size={18} className="text-slate-400" />
+                      <Lock size={18} className="text-violet-500" />
                       <span>Change Password</span>
                     </button>
 
                   </div>
 
+<<<<<<< HEAD
                   {/* Logout */}
                   <div className="p-2 border-t border-slate-100 dark:border-dark-800">
 
                     <button
                       onClick={handleLogout}
                       className="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 rounded-xl transition-colors"
+=======
+                  <div className="p-2 border-t border-slate-100 dark:border-slate-800">
+                    <button
+                      onClick={() => {
+                        localStorage.removeItem('userRole');
+                        navigate('/login');
+                      }}
+                      className="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-red-500 hover:bg-red-500 hover:text-white hover:translate-x-1 rounded-xl transition-all duration-200"
+>>>>>>> 5db2cfd (Update project)
                     >
                       <LogOut size={18} />
                       <span>Logout</span>
@@ -541,11 +597,19 @@ export default function Topbar({
 
             {/* Sign Out */}
             <button
+<<<<<<< HEAD
               onClick={handleLogout}
               className="ml-4 p-2 text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 rounded-xl transition-colors"
+=======
+              onClick={() => {
+                localStorage.removeItem('userRole');
+                navigate('/login');
+              }}
+              className="group/logout ml-3 p-2.5 text-red-500 bg-red-50/70 dark:bg-red-500/10 hover:bg-red-500 hover:text-white hover:scale-110 hover:shadow-md hover:shadow-red-500/25 active:scale-90 rounded-xl transition-all duration-200"
+>>>>>>> 5db2cfd (Update project)
               title="Sign out"
             >
-              <LogOut size={20} />
+              <LogOut size={20} className="transition-transform duration-200 group-hover/logout:translate-x-0.5" />
             </button>
 
           </div>

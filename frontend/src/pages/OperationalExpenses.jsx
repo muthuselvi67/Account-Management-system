@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import ViewModal from '../components/ViewModal';
 import { createPortal } from 'react-dom';
-import { Building2, X, Eye, Trash2, Edit2 } from 'lucide-react';
+import { Building2, X, Eye, Trash2, Edit2, Save } from 'lucide-react';
 
 export default function OperationalExpenses() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -75,22 +75,30 @@ export default function OperationalExpenses() {
         style={{ position: 'fixed', inset: 0, zIndex: 9998, backgroundColor: 'rgba(15,15,30,0.65)', backdropFilter: 'blur(4px)' }}
         onClick={() => setIsModalOpen(false)}
       />
-      <div style={{ position: 'fixed', top: '50%', left: '50%', transform: 'translate(-50%,-50%)', zIndex: 9999, width: 'min(28rem, calc(100vw - 2rem))' }}>
-        <div className="bg-white dark:bg-dark-900 rounded-2xl shadow-2xl w-full overflow-hidden max-h-[90vh] flex flex-col">
-          <div className="p-5 border-b border-slate-100 dark:border-dark-800 flex justify-between items-center">
-            <h2 className="text-lg font-bold text-slate-800 dark:text-white">{editingId ? 'Edit Operational Expense' : 'Add Operational Expense'}</h2>
-            <button onClick={() => { setIsModalOpen(false); setEditingId(null); }} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"><X size={20} /></button>
+      <div style={{ position: 'fixed', top: '50%', left: '50%', transform: 'translate(-50%,-50%)', zIndex: 9999, width: 'min(30rem, calc(100vw - 2rem))' }}>
+        <div className="animate-scale-in">
+          <div className="group/modal p-[1.5px] rounded-[25.5px] animated-violet-border shadow-2xl shadow-violet-500/20">
+            <div className="modal-animated-bg rounded-[24px] w-full overflow-hidden max-h-[90vh] flex flex-col">
+          <div className="p-5 border-b border-violet-100/80 dark:border-dark-800 flex justify-between items-center shrink-0">
+            <div className="flex items-center gap-3">
+              <div className="p-2 bg-violet-100 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400 group-hover/modal:bg-violet-600 group-hover/modal:text-white group-hover/modal:scale-110 group-hover/modal:-rotate-6 group-hover/modal:shadow-lg group-hover/modal:shadow-violet-500/30 rounded-xl transition-all duration-300">
+                <Building2 size={20} className="animate-icon-float transition-colors duration-300" />
+              </div>
+              <h2 className="text-lg font-bold text-slate-800 dark:text-white">{editingId ? 'Edit Operational Expense' : 'Add Operational Expense'}</h2>
+            </div>
+            <button onClick={() => { setIsModalOpen(false); setEditingId(null); }} className="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-500/15 hover:rotate-90 hover:scale-110 active:scale-90 transition-all duration-300"><X size={20} /></button>
           </div>
-          <div className="p-6 space-y-4 overflow-y-auto">
+          <div className="p-6 space-y-4 overflow-y-auto custom-scrollbar">
             <div>
               <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Expense ID</label>
-              <input type="text" className="input-field" value={newExpense.id} onChange={(e) => setNewExpense({ ...newExpense, id: e.target.value })} />
+              <input type="text" placeholder="e.g. OPX-101" className="input-field bg-white dark:bg-dark-900 border-[1.5px] border-violet-300/90 dark:border-violet-500/30 hover:border-violet-400 focus:border-violet-500 placeholder-slate-400" value={newExpense.id} onChange={(e) => setNewExpense({ ...newExpense, id: e.target.value })} />
             </div>
             <div>
               <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Category</label>
               <input 
                 type="text" 
-                className="input-field" 
+                placeholder="e.g. Office Rent, Electricity, Internet..."
+                className="input-field bg-white dark:bg-dark-900 border-[1.5px] border-violet-300/90 dark:border-violet-500/30 hover:border-violet-400 focus:border-violet-500 placeholder-slate-400" 
                 value={newExpense.category} 
                 onChange={(e) => setNewExpense({ ...newExpense, category: e.target.value })} 
               />
@@ -98,18 +106,23 @@ export default function OperationalExpenses() {
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Amount (₹)</label>
-                <input type="number" className="input-field" value={newExpense.amount} onChange={(e) => setNewExpense({ ...newExpense, amount: e.target.value })} />
+                <input type="number" placeholder="e.g. 25000" className="input-field bg-white dark:bg-dark-900 border-[1.5px] border-violet-300/90 dark:border-violet-500/30 hover:border-violet-400 focus:border-violet-500 placeholder-slate-400" value={newExpense.amount} onChange={(e) => setNewExpense({ ...newExpense, amount: e.target.value })} />
               </div>
               <div>
                 <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Date</label>
-                <input type="date" className="input-field text-slate-500" value={newExpense.date} onChange={(e) => setNewExpense({ ...newExpense, date: e.target.value })} />
+                <input type="date" className="input-field bg-white dark:bg-dark-900 border-[1.5px] border-violet-300/90 dark:border-violet-500/30 hover:border-violet-400 focus:border-violet-500 text-slate-600 dark:text-white" value={newExpense.date} onChange={(e) => setNewExpense({ ...newExpense, date: e.target.value })} />
               </div>
             </div>
             <div>
               <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Description</label>
-              <textarea className="input-field resize-none h-20" value={newExpense.description} onChange={(e) => setNewExpense({ ...newExpense, description: e.target.value })}></textarea>
+              <textarea placeholder="Enter expense details, bill number, or remarks..." className="input-field bg-white dark:bg-dark-900 border-[1.5px] border-violet-300/90 dark:border-violet-500/30 hover:border-violet-400 focus:border-violet-500 placeholder-slate-400 resize-none h-20" value={newExpense.description} onChange={(e) => setNewExpense({ ...newExpense, description: e.target.value })}></textarea>
             </div>
-            <button onClick={handleSubmit} className="btn-primary w-full mt-2 py-2.5">Save Expense</button>
+            <button onClick={handleSubmit} className="group/save btn-primary w-full mt-2 py-2.5 flex items-center justify-center gap-2 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-violet-500/35 active:scale-95 transition-all duration-200">
+              <Save size={18} className="transition-transform duration-200 group-hover/save:scale-110" />
+              <span>{editingId ? 'Update Expense' : 'Save Expense'}</span>
+            </button>
+          </div>
+            </div>
           </div>
         </div>
       </div>
@@ -139,72 +152,86 @@ export default function OperationalExpenses() {
   );
 
   return (
-    <div className="flex-1 space-y-6 animate-fade-in">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-800 dark:text-white flex items-center gap-3">
-            <Building2 className="text-violet-600 dark:text-violet-400" size={28} />
-            Operational Expenses
-          </h1>
-          <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">Track and manage all business operational expenses.</p>
+    <div className="flex-1 space-y-6 pb-8">
+      {/* Header Card */}
+      <div className="animate-fade-in-up">
+        <div className="p-[1.5px] rounded-2xl animated-violet-border shadow-md shadow-violet-500/10 hover:shadow-xl hover:shadow-violet-500/15 hover:-translate-y-0.5 transition-all duration-300 group">
+          <div className="rounded-[14.5px] bg-white dark:bg-zinc-900 p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div>
+              <h1 className="text-2xl font-bold text-slate-800 dark:text-white flex items-center gap-3">
+                <div className="p-2.5 bg-violet-100 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400 group-hover:bg-violet-600 group-hover:text-white group-hover:scale-110 group-hover:-rotate-6 group-hover:shadow-lg group-hover:shadow-violet-500/30 rounded-xl transition-all duration-300">
+                  <Building2 size={24} className="animate-icon-float transition-colors duration-300" />
+                </div>
+                Operational Expenses
+              </h1>
+              <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">Track and manage all business operational expenses.</p>
+            </div>
+            <button onClick={() => {
+              setEditingId(null);
+              setNewExpense({ id: '', category: '', amount: '', date: '', description: '' });
+              setIsModalOpen(true);
+            }} className="btn-primary flex items-center gap-2 group/btn active:scale-95 shadow-violet-500/25 shrink-0">
+              <span className="text-lg leading-none transition-transform duration-300 group-hover/btn:rotate-90">+</span> Add Expense
+            </button>
+          </div>
         </div>
-        <button onClick={() => {
-          setEditingId(null);
-          setNewExpense({ id: '', category: '', amount: '', date: '', description: '' });
-          setIsModalOpen(true);
-        }} className="btn-primary flex items-center gap-2">
-          <span className="text-lg leading-none">+</span> Add Expense
-        </button>
       </div>
 
-      {expenses.length === 0 ? (
-        <div className="glass-card p-12 text-center">
-          <div className="w-20 h-20 bg-violet-100 dark:bg-violet-900/30 rounded-full flex items-center justify-center mx-auto mb-4 text-violet-600 dark:text-violet-400">
-            <Building2 size={40} />
+      {/* Table Card */}
+      <div className="animate-fade-in-up anim-delay-100">
+        <div className="p-[1.5px] rounded-2xl animated-violet-border shadow-md shadow-violet-500/10 hover:shadow-lg transition-all duration-300">
+          <div className="rounded-[14.5px] bg-white dark:bg-zinc-900 overflow-hidden">
+            {expenses.length === 0 ? (
+              <div className="p-12 text-center">
+                <div className="w-20 h-20 bg-violet-100 dark:bg-violet-900/30 rounded-full flex items-center justify-center mx-auto mb-4 text-violet-600 dark:text-violet-400">
+                  <Building2 size={40} />
+                </div>
+                <h3 className="text-lg font-bold text-slate-800 dark:text-white mb-2">No Operational Expenses Found</h3>
+                <p className="text-slate-500 dark:text-slate-400 max-w-md mx-auto">No entries yet. Click the button above to add one.</p>
+              </div>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="bg-violet-50/90 dark:bg-violet-900/25 border-b border-violet-200/80 dark:border-violet-500/20">
+                      <th className="py-4 px-6 text-xs font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wider">ID</th>
+                      <th className="py-4 px-6 text-xs font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wider">Category</th>
+                      <th className="py-4 px-6 text-xs font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wider">Amount</th>
+                      <th className="py-4 px-6 text-xs font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wider">Date</th>
+                      <th className="py-4 px-6 text-xs font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wider">Description</th>
+                      <th className="py-4 px-6 text-xs font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wider text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 dark:divide-dark-800">
+                    {expenses.map((exp, idx) => (
+                      <tr key={exp.id} className={`${idx % 2 === 0 ? 'bg-white dark:bg-zinc-900' : 'bg-violet-100/60 dark:bg-violet-950/35'} hover:bg-violet-100 dark:hover:bg-violet-900/45 transition-colors`}>
+                        <td className="py-4 px-6 whitespace-nowrap">
+                          <span className="font-mono text-sm font-semibold text-violet-600 dark:text-violet-400">{exp.id}</span>
+                          <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Added {exp.submittedAt}</div>
+                        </td>
+                        <td className="py-4 px-6 font-semibold text-sm text-slate-800 dark:text-slate-200 whitespace-nowrap">{exp.category}</td>
+                        <td className="py-4 px-6 font-bold text-sm text-slate-900 dark:text-white whitespace-nowrap">₹{exp.amount}</td>
+                        <td className="py-4 px-6 text-sm text-slate-500 dark:text-slate-400 whitespace-nowrap">{exp.date}</td>
+                        <td className="py-4 px-6 text-sm text-slate-600 dark:text-slate-400 truncate max-w-[200px]" title={exp.description}>{exp.description}</td>
+                        <td className="py-4 px-6 text-right whitespace-nowrap">
+                          <div className="inline-flex items-center gap-1">
+                            <button onClick={() => handleEdit(exp)} className="p-2 text-slate-400 hover:text-violet-600 hover:bg-violet-50 dark:hover:bg-violet-900/20 hover:scale-110 active:scale-90 rounded-lg transition-all duration-200" title="Edit">
+                              <Edit2 size={16} />
+                            </button>
+                            <button onClick={() => handleDelete(exp.id)} className="hover-trash-wiggle p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 hover:scale-110 active:scale-90 rounded-lg transition-all duration-200" title="Delete">
+                              <Trash2 size={16} />
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </div>
-          <h3 className="text-lg font-bold text-slate-800 dark:text-white mb-2">No Operational Expenses Found</h3>
-          <p className="text-slate-500 dark:text-slate-400 max-w-md mx-auto">No entries yet. Click the button above to add one.</p>
         </div>
-      ) : (
-        <div className="glass-card overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
-              <thead>
-                <tr className="bg-slate-50/50 dark:bg-dark-800/50 border-b border-slate-200 dark:border-dark-700">
-                  <th className="p-4 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">ID</th>
-                  <th className="p-4 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Category</th>
-                  <th className="p-4 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Amount</th>
-                  <th className="p-4 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Date</th>
-                  <th className="p-4 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Description</th>
-                  <th className="p-4 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-dark-800">
-                {expenses.map((exp) => (
-                  <tr key={exp.id} className="hover:bg-slate-50/50 dark:hover:bg-dark-800/50 transition-colors">
-                    <td className="p-4">
-                      <span className="font-semibold text-slate-900 dark:text-white">{exp.id}</span>
-                      <div className="text-[11px] text-slate-500">Added {exp.submittedAt}</div>
-                    </td>
-                    <td className="p-4 font-medium text-slate-700 dark:text-slate-300">{exp.category}</td>
-                    <td className="p-4 font-semibold text-slate-900 dark:text-white">₹{exp.amount}</td>
-                    <td className="p-4 text-sm text-slate-600 dark:text-slate-400">{exp.date}</td>
-                    <td className="p-4 text-sm text-slate-600 dark:text-slate-400 truncate max-w-[180px]" title={exp.description}>{exp.description}</td>
-                    <td className="p-4 text-right">
-                      <button onClick={() => handleEdit(exp)} className="p-2 text-slate-400 hover:text-violet-600 hover:bg-violet-50 dark:hover:bg-violet-900/20 rounded-lg transition-colors inline-flex mr-1" title="Edit">
-                        <Edit2 size={16} />
-                      </button>
-                      <button onClick={() => handleDelete(exp.id)} className="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors inline-flex" title="Delete">
-                        <Trash2 size={16} />
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
+      </div>
 
       {isModalOpen && createPortal(modal, document.body)}
       {deleteConfirmId && createPortal(deleteModal, document.body)}

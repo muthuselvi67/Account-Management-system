@@ -53,14 +53,14 @@ export default function OperationalRunningCosts() {
     <>
       <div style={{ position: 'fixed', inset: 0, zIndex: 9998, backgroundColor: 'rgba(15,15,30,0.65)', backdropFilter: 'blur(4px)' }} onClick={() => setIsModalOpen(false)} />
       <div style={{ position: 'fixed', top: '50%', left: '50%', transform: 'translate(-50%,-50%)', zIndex: 9999, width: 'min(28rem, calc(100vw - 2rem))' }}>
-        <div className="bg-white dark:bg-dark-900 rounded-2xl shadow-2xl w-full overflow-hidden max-h-[90vh] flex flex-col">
+        <div className="bg-white dark:bg-dark-900 rounded-2xl shadow-2xl w-full overflow-hidden max-h-[90vh] flex flex-col animate-scale-in border border-violet-200/60 dark:border-violet-500/20">
           <div className="p-5 border-b border-slate-100 dark:border-dark-800 flex justify-between items-center">
             <h2 className="text-lg font-bold text-slate-800 dark:text-white">{editingId ? 'Edit Operational Running Cost' : 'Add Operational Running Cost'}</h2>
-            <button onClick={() => { setIsModalOpen(false); setEditingId(null); }} className="text-slate-400 hover:text-slate-600"><X size={20} /></button>
+            <button onClick={() => { setIsModalOpen(false); setEditingId(null); }} className="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-500/15 hover:rotate-90 hover:scale-110 active:scale-90 transition-all duration-300"><X size={20} /></button>
           </div>
           <div className="p-6 space-y-4 overflow-y-auto">
             <div>
-              <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Cost ID (Optional)</label>
+              <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Cost ID</label>
               <input type="text" className="input-field" value={newRecord.customId} onChange={(e) => setNewRecord({ ...newRecord, customId: e.target.value })} />
             </div>
             <div>
@@ -81,7 +81,7 @@ export default function OperationalRunningCosts() {
               <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Description</label>
               <textarea className="input-field resize-none h-20" value={newRecord.description} onChange={(e) => setNewRecord({ ...newRecord, description: e.target.value })}></textarea>
             </div>
-            <button onClick={handleSubmit} className="btn-primary w-full mt-2 py-2.5">Save</button>
+            <button onClick={handleSubmit} className="btn-primary w-full mt-2 py-2.5 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-violet-500/35 active:scale-95 transition-all duration-200">Save</button>
           </div>
         </div>
       </div>
@@ -89,69 +89,83 @@ export default function OperationalRunningCosts() {
   );
 
   return (
-    <div className="flex-1 space-y-6 animate-fade-in">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-800 dark:text-white flex items-center gap-3">
-            <Cog className="text-violet-600 dark:text-violet-400" size={28} />
-            Operational Running Costs
-          </h1>
-          <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">Track all recurring operational and infrastructure costs.</p>
+    <div className="flex-1 space-y-6 pb-8">
+      {/* Header Card */}
+      <div className="animate-fade-in-up">
+        <div className="p-[1.5px] rounded-2xl animated-violet-border shadow-md shadow-violet-500/10 hover:shadow-xl hover:shadow-violet-500/15 hover:-translate-y-0.5 transition-all duration-300 group">
+          <div className="rounded-[14.5px] bg-white dark:bg-zinc-900 p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div>
+              <h1 className="text-2xl font-bold text-slate-800 dark:text-white flex items-center gap-3">
+                <div className="p-2.5 bg-violet-100 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400 group-hover:bg-violet-600 group-hover:text-white group-hover:scale-110 group-hover:rotate-45 group-hover:shadow-lg group-hover:shadow-violet-500/30 rounded-xl transition-all duration-300">
+                  <Cog size={24} className="animate-icon-float transition-colors duration-300" />
+                </div>
+                Operational Running Costs
+              </h1>
+              <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">Track all recurring operational and infrastructure costs.</p>
+            </div>
+            <button onClick={() => {
+              setEditingId(null);
+              setNewRecord({ customId: '', item: '', amount: '', date: '', description: '' });
+              setIsModalOpen(true);
+            }} className="btn-primary flex items-center gap-2 group/btn active:scale-95 shadow-violet-500/25 shrink-0">
+              <span className="text-lg leading-none transition-transform duration-300 group-hover/btn:rotate-90">+</span> Add Cost
+            </button>
+          </div>
         </div>
-        <button onClick={() => {
-          setEditingId(null);
-          setNewRecord({ customId: '', item: '', amount: '', date: '', description: '' });
-          setIsModalOpen(true);
-        }} className="btn-primary flex items-center gap-2">
-          <span className="text-lg leading-none">+</span> Add Cost
-        </button>
       </div>
 
-      {records.length === 0 ? (
-        <div className="glass-card p-12 text-center">
-          <div className="w-20 h-20 bg-violet-100 dark:bg-violet-900/30 rounded-full flex items-center justify-center mx-auto mb-4 text-violet-600 dark:text-violet-400">
-            <Cog size={40} />
+      {/* Table / Empty Card */}
+      <div className="animate-fade-in-up anim-delay-100">
+        <div className="p-[1.5px] rounded-2xl animated-violet-border shadow-md shadow-violet-500/10 hover:shadow-lg transition-all duration-300">
+          <div className="rounded-[14.5px] bg-white dark:bg-zinc-900 overflow-hidden">
+            {records.length === 0 ? (
+              <div className="p-12 text-center">
+                <div className="w-20 h-20 bg-violet-100 dark:bg-violet-900/30 rounded-full flex items-center justify-center mx-auto mb-4 text-violet-600 dark:text-violet-400">
+                  <Cog size={40} />
+                </div>
+                <h3 className="text-lg font-bold text-slate-800 dark:text-white mb-2">No Records Found</h3>
+                <p className="text-slate-500 dark:text-slate-400 max-w-md mx-auto">No operational running costs yet. Click the button above to add one.</p>
+              </div>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="bg-violet-50/90 dark:bg-violet-900/25 border-b border-violet-200/80 dark:border-violet-500/20">
+                      <th className="py-4 px-6 text-xs font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wider">ID</th>
+                      <th className="py-4 px-6 text-xs font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wider">Cost Item</th>
+                      <th className="py-4 px-6 text-xs font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wider">Amount</th>
+                      <th className="py-4 px-6 text-xs font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wider">Date</th>
+                      <th className="py-4 px-6 text-xs font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wider">Description</th>
+                      <th className="py-4 px-6 text-xs font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wider text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 dark:divide-dark-800">
+                    {records.map((r, idx) => (
+                      <tr key={r.id} className={`${idx % 2 === 0 ? 'bg-white dark:bg-zinc-900' : 'bg-violet-100/60 dark:bg-violet-950/35'} hover:bg-violet-100 dark:hover:bg-violet-900/45 transition-colors`}>
+                        <td className="py-4 px-6 whitespace-nowrap"><span className="font-mono text-sm font-semibold text-violet-600 dark:text-violet-400">{r.id}</span><div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Added {r.addedAt}</div></td>
+                        <td className="py-4 px-6 font-semibold text-sm text-slate-800 dark:text-slate-200 whitespace-nowrap">{r.item}</td>
+                        <td className="py-4 px-6 font-bold text-sm text-slate-900 dark:text-white whitespace-nowrap">₹{r.amount}</td>
+                        <td className="py-4 px-6 text-sm text-slate-500 dark:text-slate-400 whitespace-nowrap">{r.date}</td>
+                        <td className="py-4 px-6 text-sm text-slate-600 dark:text-slate-400 truncate max-w-[180px]" title={r.description}>{r.description}</td>
+                        <td className="py-4 px-6 text-right whitespace-nowrap">
+                          <div className="inline-flex items-center gap-1">
+                            <button onClick={() => handleEdit(r)} className="p-2 text-slate-400 hover:text-violet-600 hover:bg-violet-50 dark:hover:bg-violet-900/20 hover:scale-110 active:scale-90 rounded-lg transition-all duration-200" title="Edit">
+                              <Edit2 size={16} />
+                            </button>
+                            <button onClick={() => handleDelete(r.id)} className="hover-trash-wiggle p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 hover:scale-110 active:scale-90 rounded-lg transition-all duration-200" title="Delete">
+                              <Trash2 size={16} />
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </div>
-          <h3 className="text-lg font-bold text-slate-800 dark:text-white mb-2">No Records Found</h3>
-          <p className="text-slate-500 dark:text-slate-400 max-w-md mx-auto">No operational running costs yet. Click the button above to add one.</p>
         </div>
-      ) : (
-        <div className="glass-card overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
-              <thead>
-                <tr className="bg-slate-50/50 dark:bg-dark-800/50 border-b border-slate-200 dark:border-dark-700">
-                  <th className="p-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">ID</th>
-                  <th className="p-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Cost Item</th>
-                  <th className="p-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Amount</th>
-                  <th className="p-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Date</th>
-                  <th className="p-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Description</th>
-                  <th className="p-4 text-xs font-semibold text-slate-500 uppercase tracking-wider text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-dark-800">
-                {records.map((r) => (
-                  <tr key={r.id} className="hover:bg-slate-50/50 transition-colors">
-                    <td className="p-4"><span className="font-semibold text-slate-900 dark:text-white">{r.id}</span><div className="text-[11px] text-slate-500">Added {r.addedAt}</div></td>
-                    <td className="p-4 font-medium text-slate-700 dark:text-slate-300">{r.item}</td>
-                    <td className="p-4 font-semibold text-slate-900 dark:text-white">₹{r.amount}</td>
-                    <td className="p-4 text-sm text-slate-600 dark:text-slate-400">{r.date}</td>
-                    <td className="p-4 text-sm text-slate-600 dark:text-slate-400 truncate max-w-[180px]" title={r.description}>{r.description}</td>
-                    <td className="p-4 text-right">
-                      <button onClick={() => handleEdit(r)} className="p-2 text-slate-400 hover:text-violet-600 hover:bg-violet-50 dark:hover:bg-violet-900/20 rounded-lg transition-colors inline-flex mr-1" title="Edit">
-                        <Edit2 size={16} />
-                      </button>
-                      <button onClick={() => handleDelete(r.id)} className="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors inline-flex" title="Delete">
-                        <Trash2 size={16} />
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
+      </div>
       {isModalOpen && createPortal(modal, document.body)}
       {deleteConfirmId && createPortal(
         <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4 animate-fade-in">

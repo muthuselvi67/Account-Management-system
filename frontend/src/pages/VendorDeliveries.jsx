@@ -1,7 +1,7 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import ViewModal from '../components/ViewModal';
 import { createPortal } from 'react-dom';
-import { Package, Plus, Search, Calendar, Hash, Building2, ShoppingCart, AlignLeft, Check, Eye, Trash2, X, Activity } from 'lucide-react';
+import { Package, Plus, Search, Calendar, Hash, Building2, ShoppingCart, AlignLeft, Check, Eye, Trash2, X, Activity , Edit2 , Save } from 'lucide-react';
 
 export default function VendorDeliveries() {
   const [records, setRecords] = useState(() => {
@@ -18,7 +18,7 @@ export default function VendorDeliveries() {
 
   const [formData, setFormData] = useState({
     date: new Date().toISOString().split('T')[0],
-    deliveryId: `DEL-${Math.floor(Math.random() * 9000) + 1000}`,
+    deliveryId: '',
     vendorName: '',
     poReference: '',
     items: '',
@@ -39,7 +39,7 @@ export default function VendorDeliveries() {
     setEditingId(null);
     setFormData({
       date: new Date().toISOString().split('T')[0],
-      deliveryId: `DEL-${Math.floor(Math.random() * 9000) + 1000}`,
+      deliveryId: '',
       vendorName: '',
       poReference: '',
       items: '',
@@ -59,12 +59,17 @@ export default function VendorDeliveries() {
     e.preventDefault();
     if (!formData.vendorName || !formData.items) return;
 
+    const prepared = {
+      ...formData,
+      deliveryId: formData.deliveryId.trim() || `DEL-${Math.floor(Math.random() * 9000) + 1000}`,
+    };
+
     if (editingId) {
-      setRecords(prev => prev.map(r => r.id === editingId ? { ...r, ...formData } : r));
+      setRecords(prev => prev.map(r => r.id === editingId ? { ...r, ...prepared } : r));
     } else {
       const newRecord = {
         id: Date.now().toString(),
-        ...formData
+        ...prepared
       };
       setRecords(prev => [newRecord, ...prev]);
     }
@@ -97,136 +102,156 @@ export default function VendorDeliveries() {
   };
 
   return (
-    <div className="flex-1 space-y-6 p-2 sm:p-4 animate-fade-in">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-800 dark:text-white flex items-center gap-3">
-            <div className="p-2 bg-violet-100 dark:bg-violet-900/30 rounded-lg">
-              <Package className="text-violet-600 dark:text-violet-400" size={28} />
+    <div className="flex-1 space-y-6 p-2 sm:p-4">
+      {/* Header Card */}
+      <div className="animate-fade-in-up">
+        <div className="group p-[1.5px] rounded-2xl animated-violet-border shadow-md hover:shadow-xl hover:shadow-violet-500/15 transition-all duration-300">
+          <div className="rounded-[14.5px] bg-white dark:bg-zinc-900 p-5 sm:p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div>
+              <h1 className="text-2xl font-bold text-slate-800 dark:text-white flex items-center gap-3">
+                <div className="p-2.5 bg-violet-100 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400 group-hover:bg-violet-600 group-hover:text-white group-hover:scale-110 group-hover:-rotate-6 group-hover:shadow-lg group-hover:shadow-violet-500/30 rounded-xl transition-all duration-300">
+                  <Package size={24} className="animate-icon-float transition-colors duration-300" />
+                </div>
+                Vendor Deliveries
+              </h1>
+              <p className="text-slate-500 dark:text-slate-400 text-sm mt-1 max-w-xl">
+                Track products or services received from vendors and manage delivery statuses.
+              </p>
             </div>
-            Vendor Deliveries
-          </h1>
-          <p className="text-slate-500 dark:text-slate-400 text-sm mt-1 max-w-xl">
-            Track products or services received from vendors and manage delivery statuses.
-          </p>
-        </div>
-        <button 
-          onClick={openAddModal}
-          className="bg-violet-600 hover:bg-violet-700 text-white px-5 py-2.5 rounded-xl font-medium flex items-center gap-2 transition-all shadow-sm shadow-violet-600/20 active:scale-95"
-        >
-          <Plus size={20} />
-          <span>Add New</span>
-        </button>
-      </div>
-
-      <div className="bg-white dark:bg-dark-900 p-4 rounded-[16px] border border-slate-200 dark:border-dark-800 flex flex-col sm:flex-row gap-4 justify-between">
-        <div className="relative w-full sm:w-96">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={20} />
-          <input 
-            type="text"
-            placeholder="Search deliveries by vendor, ID, or items..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-dark-800 border border-slate-200 dark:border-dark-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/50 dark:text-white"
-          />
-        </div>
-      </div>
-
-      {filteredRecords.length === 0 ? (
-        <div className="bg-white dark:bg-dark-900 rounded-[20px] border border-slate-200 dark:border-dark-800 p-12 text-center shadow-sm">
-          <div className="w-20 h-20 bg-violet-50 dark:bg-violet-900/20 rounded-full flex items-center justify-center mx-auto mb-5 text-violet-500">
-            <Package size={36} />
-          </div>
-          <h3 className="text-xl font-bold text-slate-800 dark:text-white mb-2">No Records Found</h3>
-          <p className="text-slate-500 dark:text-slate-400 max-w-md mx-auto mb-6">
-            {searchQuery ? "No deliveries match your search criteria." : "There are currently no records for Vendor Deliveries. Click the button above to log one."}
-          </p>
-          {!searchQuery && (
             <button 
               onClick={openAddModal}
-              className="text-violet-600 dark:text-violet-400 font-medium hover:underline flex items-center gap-1 mx-auto"
+              className="btn-primary group/btn px-5 py-2.5 rounded-xl font-medium flex items-center gap-2 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-violet-500/30 active:translate-y-0 active:scale-95 transition-all duration-300"
             >
-              <Plus size={16} /> Log your first delivery
+              <Plus size={20} className="transition-transform duration-300 group-hover/btn:rotate-90" />
+              <span>Add New</span>
             </button>
-          )}
-        </div>
-      ) : (
-        <div className="bg-white dark:bg-dark-900 rounded-[20px] border border-slate-200 dark:border-dark-800 overflow-hidden shadow-sm">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
-              <thead>
-                <tr className="bg-slate-50 dark:bg-dark-800/50 border-b border-slate-200 dark:border-dark-700">
-                  <th className="py-4 px-6 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Delivery ID / Date</th>
-                  <th className="py-4 px-6 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Vendor & PO Ref</th>
-                  <th className="py-4 px-6 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Items / Description</th>
-                  <th className="py-4 px-6 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Status</th>
-                  <th className="py-4 px-6 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-dark-800">
-                {filteredRecords.map((record) => (
-                  <tr key={record.id} className="hover:bg-slate-50/80 dark:hover:bg-dark-800/50 transition-colors">
-                    <td className="py-4 px-6">
-                      <div className="font-semibold text-slate-800 dark:text-white">{record.deliveryId}</div>
-                      <div className="text-xs text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-1">
-                        <Calendar size={12} />
-                        {new Date(record.date).toLocaleDateString()}
-                      </div>
-                    </td>
-                    <td className="py-4 px-6">
-                      <div className="font-medium text-slate-800 dark:text-white">{record.vendorName}</div>
-                      <div className="text-xs text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-1">
-                        <ShoppingCart size={12} />
-                        {record.poReference || 'N/A'}
-                      </div>
-                    </td>
-                    <td className="py-4 px-6">
-                      <div className="text-sm text-slate-800 dark:text-slate-200 max-w-xs truncate">
-                        {record.items}
-                      </div>
-                    </td>
-                    <td className="py-4 px-6">
-                      {getStatusBadge(record.status)}
-                    </td>
-                    <td className="py-4 px-6 text-right"><div className="flex items-center justify-end gap-1">
-                        <button 
-                        onClick={() => handleEdit(record)}
-                        className="p-2 text-slate-400 hover:text-violet-600 hover:bg-violet-50 dark:hover:bg-violet-900/20 rounded-lg transition-colors inline-flex mr-1"
-                        title="Edit Delivery"
-                      >
-                        <span className="text-sm font-medium">Edit</span>
-                      </button>
-                      <button 
-                        onClick={() => deleteRecord(record.id)}
-                        className="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors inline-flex"
-                        title="Delete Delivery"
-                      >
-                        <Trash2 size={18} />
-                      </button></div></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
           </div>
         </div>
-      )}
+      </div>
+
+      {/* Unified Search + Table / Empty State Card */}
+      <div className="animate-fade-in-up anim-delay-100">
+        <div className="p-[1.5px] rounded-2xl animated-violet-border shadow-md hover:shadow-xl hover:shadow-violet-500/15 transition-all duration-300">
+          <div className="rounded-[14.5px] bg-white dark:bg-zinc-900 overflow-hidden">
+            <div className="p-4 sm:p-5 border-b border-violet-100/80 dark:border-dark-800">
+              <div className="relative w-full">
+                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-violet-400" size={18} />
+                <input 
+                  type="text"
+                  placeholder="Search deliveries by vendor, ID, or items..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="input-field pl-10 border-[1.5px] border-violet-300/90 dark:border-violet-500/30 focus:border-violet-500"
+                />
+              </div>
+            </div>
+
+            {filteredRecords.length === 0 ? (
+              <div className="p-12 text-center">
+                <div className="w-20 h-20 bg-violet-100 dark:bg-violet-900/30 rounded-full flex items-center justify-center mx-auto mb-5 text-violet-600 dark:text-violet-400">
+                  <Package size={36} className="animate-icon-float" />
+                </div>
+                <h3 className="text-xl font-bold text-slate-800 dark:text-white mb-2">No Records Found</h3>
+                <p className="text-slate-500 dark:text-slate-400 max-w-md mx-auto mb-6">
+                  {searchQuery ? "No deliveries match your search criteria." : "There are currently no records for Vendor Deliveries. Click the button above to log one."}
+                </p>
+                {!searchQuery && (
+                  <button 
+                    onClick={openAddModal}
+                    className="text-violet-600 dark:text-violet-400 font-semibold hover:underline flex items-center gap-1 mx-auto"
+                  >
+                    <Plus size={16} /> Log your first delivery
+                  </button>
+                )}
+              </div>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="bg-violet-50/90 dark:bg-violet-900/25 border-b border-violet-200/80 dark:border-violet-500/20">
+                      <th className="py-4 px-6 text-xs font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wider">Delivery ID / Date</th>
+                      <th className="py-4 px-6 text-xs font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wider">Vendor & PO Ref</th>
+                      <th className="py-4 px-6 text-xs font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wider">Items / Description</th>
+                      <th className="py-4 px-6 text-xs font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wider">Status</th>
+                      <th className="py-4 px-6 text-xs font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wider text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-violet-100/80 dark:divide-dark-800">
+                    {filteredRecords.map((record, idx) => (
+                      <tr key={record.id} className={`${idx % 2 === 0 ? 'bg-white dark:bg-zinc-900' : 'bg-violet-100/60 dark:bg-violet-950/35'} hover:bg-violet-100 dark:hover:bg-violet-900/45 transition-colors`}>
+                        <td className="py-4 px-6">
+                          <div className="font-mono text-sm font-bold text-violet-700 dark:text-violet-400">{record.deliveryId}</div>
+                          <div className="text-xs text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-1">
+                            <Calendar size={12} />
+                            {new Date(record.date).toLocaleDateString()}
+                          </div>
+                        </td>
+                        <td className="py-4 px-6">
+                          <div className="font-semibold text-slate-800 dark:text-white">{record.vendorName}</div>
+                          <div className="text-xs text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-1">
+                            <ShoppingCart size={12} />
+                            {record.poReference || 'N/A'}
+                          </div>
+                        </td>
+                        <td className="py-4 px-6">
+                          <div className="text-sm text-slate-800 dark:text-slate-200 max-w-xs truncate">
+                            {record.items}
+                          </div>
+                        </td>
+                        <td className="py-4 px-6">
+                          {getStatusBadge(record.status)}
+                        </td>
+                        <td className="py-4 px-6 text-right">
+                          <div className="flex items-center justify-end gap-1">
+                            <button 
+                              onClick={() => handleEdit(record)}
+                              className="p-2 text-violet-600 dark:text-violet-400 hover:bg-violet-100/80 dark:hover:bg-violet-900/30 hover:scale-110 active:scale-95 rounded-lg transition-all duration-200 inline-flex items-center justify-center"
+                              title="Edit Delivery"
+                            >
+                              <Edit2 size={16} />
+                            </button>
+                            <button 
+                              onClick={() => deleteRecord(record.id)}
+                              className="p-2 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 hover:scale-110 active:scale-95 hover-trash-wiggle rounded-lg transition-all duration-200 inline-flex items-center justify-center"
+                              title="Delete Delivery"
+                            >
+                              <Trash2 size={16} />
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
 
       {isModalOpen && createPortal(
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="bg-white dark:bg-dark-900 rounded-[24px] w-full max-w-3xl shadow-2xl border border-slate-200 dark:border-dark-800 flex flex-col max-h-[90vh]">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm animate-fade-in">
+          <div className="animate-scale-in w-full max-w-3xl">
+            <div className="group/modal p-[1.5px] rounded-[25.5px] animated-violet-border shadow-2xl shadow-violet-500/20">
+              <div className="modal-animated-bg rounded-[24px] flex flex-col max-h-[90vh] overflow-hidden">
             
-            <div className="flex items-start justify-between p-6 pb-2 shrink-0">
-              <div>
-                <h2 className="text-xl font-bold text-slate-800 dark:text-white">
-                  {editingId ? 'Edit Delivery Record' : 'Log Vendor Delivery'}
-                </h2>
-                <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-                  {editingId ? 'Update the details for this delivery.' : 'Log a new delivery received from a vendor.'}
-                </p>
+            <div className="flex items-start justify-between p-6 pb-3 border-b border-violet-100/80 dark:border-dark-800 shrink-0">
+              <div className="flex items-center gap-3.5">
+                <div className="p-2.5 bg-violet-100 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400 group-hover/modal:bg-violet-600 group-hover/modal:text-white group-hover/modal:scale-110 group-hover/modal:-rotate-6 group-hover/modal:shadow-lg group-hover/modal:shadow-violet-500/30 rounded-xl transition-all duration-300">
+                  <Package size={22} className="animate-icon-float transition-colors duration-300" />
+                </div>
+                <div>
+                  <h2 className="text-xl font-bold text-slate-800 dark:text-white">
+                    {editingId ? 'Edit Delivery Record' : 'Log Vendor Delivery'}
+                  </h2>
+                  <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+                    {editingId ? 'Update the details for this delivery.' : 'Log a new delivery received from a vendor.'}
+                  </p>
+                </div>
               </div>
               <button 
                 onClick={() => setIsModalOpen(false)}
-                className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors p-1"
+                className="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-500/15 hover:rotate-90 hover:scale-110 active:scale-90 transition-all duration-300"
               >
                 <X size={20} strokeWidth={2} />
               </button>
@@ -246,7 +271,7 @@ export default function VendorDeliveries() {
                     value={formData.date}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-4 py-2.5 bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/50 dark:text-white [&::-webkit-calendar-picker-indicator]:dark:invert"
+                    className="w-full px-4 py-2.5 bg-white dark:bg-dark-900 border-[1.5px] border-violet-300/90 dark:border-violet-500/30 hover:border-violet-400 focus:border-violet-500 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/30 transition-colors dark:text-white [&::-webkit-calendar-picker-indicator]:dark:invert"
                   />
                 </div>
                 
@@ -258,10 +283,10 @@ export default function VendorDeliveries() {
                   <input 
                     type="text" 
                     name="deliveryId"
+                    placeholder="e.g. DEL-2026-001"
                     value={formData.deliveryId}
                     onChange={handleInputChange}
-                    required
-                    className="w-full px-4 py-2.5 bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/50 dark:text-white"
+                    className="w-full px-4 py-2.5 bg-white dark:bg-dark-900 border-[1.5px] border-violet-300/90 dark:border-violet-500/30 hover:border-violet-400 focus:border-violet-500 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/30 transition-colors dark:text-white"
                   />
                 </div>
 
@@ -273,10 +298,11 @@ export default function VendorDeliveries() {
                   <input 
                     type="text" 
                     name="vendorName"
+                    placeholder="e.g. TechSupply India Pvt Ltd"
                     value={formData.vendorName}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-4 py-2.5 bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/50 dark:text-white"
+                    className="w-full px-4 py-2.5 bg-white dark:bg-dark-900 border-[1.5px] border-violet-300/90 dark:border-violet-500/30 hover:border-violet-400 focus:border-violet-500 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/30 transition-colors dark:text-white"
                   />
                 </div>
 
@@ -288,9 +314,10 @@ export default function VendorDeliveries() {
                   <input 
                     type="text" 
                     name="poReference"
+                    placeholder="e.g. PO-2026-001"
                     value={formData.poReference}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2.5 bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/50 dark:text-white"
+                    className="w-full px-4 py-2.5 bg-white dark:bg-dark-900 border-[1.5px] border-violet-300/90 dark:border-violet-500/30 hover:border-violet-400 focus:border-violet-500 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/30 transition-colors dark:text-white"
                   />
                 </div>
 
@@ -302,10 +329,11 @@ export default function VendorDeliveries() {
                   <input 
                     type="text" 
                     name="items"
+                    placeholder="e.g. 5x ThinkPad Laptops, Chargers"
                     value={formData.items}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-4 py-2.5 bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/50 dark:text-white"
+                    className="w-full px-4 py-2.5 bg-white dark:bg-dark-900 border-[1.5px] border-violet-300/90 dark:border-violet-500/30 hover:border-violet-400 focus:border-violet-500 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/30 transition-colors dark:text-white"
                   />
                 </div>
 
@@ -318,7 +346,7 @@ export default function VendorDeliveries() {
                     name="status"
                     value={formData.status}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2.5 bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/50 dark:text-white"
+                    className="w-full px-4 py-2.5 bg-white dark:bg-dark-900 border-[1.5px] border-violet-300/90 dark:border-violet-500/30 hover:border-violet-400 focus:border-violet-500 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/30 transition-colors dark:text-white"
                   >
                     <option value="Received">Received (Full)</option>
                     <option value="Partial">Partial Delivery</option>
@@ -338,31 +366,33 @@ export default function VendorDeliveries() {
                     value={formData.notes}
                     onChange={handleInputChange}
                     placeholder="Any issues with the delivery?"
-                    className="w-full px-4 py-2.5 bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/50 dark:text-white resize-none"
+                    className="w-full px-4 py-2.5 bg-white dark:bg-dark-900 border-[1.5px] border-violet-300/90 dark:border-violet-500/30 hover:border-violet-400 focus:border-violet-500 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/30 transition-colors dark:text-white resize-none"
                   ></textarea>
                 </div>
 
               </div>
             </form>
 
-            <div className="p-6 pt-2 shrink-0 flex justify-end gap-3">
+            <div className="p-6 pt-3 border-t border-violet-100/80 dark:border-dark-800 shrink-0 flex justify-end gap-3">
               <button 
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="px-5 py-2.5 rounded-xl font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-700 hover:bg-slate-50 dark:hover:bg-dark-800 transition-colors"
+                className="px-5 py-2.5 rounded-xl font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-700 hover:bg-slate-100 dark:hover:bg-dark-800 hover:border-slate-300 hover:-translate-y-0.5 active:scale-95 transition-all duration-200"
               >
                 Cancel
               </button>
               <button 
                 onClick={handleSubmit}
                 disabled={!formData.vendorName || !formData.items}
-                className="flex items-center gap-2 bg-violet-600 hover:bg-violet-700 disabled:opacity-50 disabled:cursor-not-allowed text-white px-6 py-2.5 rounded-xl font-medium transition-colors shadow-sm shadow-violet-600/20"
+                className="group/save flex items-center gap-2 bg-violet-600 hover:bg-violet-700 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 text-white px-6 py-2.5 rounded-xl font-medium transition-all duration-200 shadow-md shadow-violet-600/25 hover:shadow-lg hover:shadow-violet-600/35 hover:-translate-y-0.5 active:scale-95"
               >
-                <Check size={18} />
+                <Save size={18} className="transition-transform duration-200 group-hover/save:scale-110" />
                 <span>{editingId ? 'Update Delivery' : 'Log Delivery'}</span>
               </button>
             </div>
             
+              </div>
+            </div>
           </div>
         </div>
       , document.body)}

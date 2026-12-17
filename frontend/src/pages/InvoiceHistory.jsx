@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import ViewModal from '../components/ViewModal';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
@@ -417,77 +417,78 @@ export default function InvoiceHistory() {
   };
 
   return (
-    <div className="flex-1 space-y-6 animate-fade-in">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
-          <div className="flex items-center gap-4">
-
-            <h1 className="text-2xl font-bold text-slate-800 dark:text-white flex items-center gap-3">
-              <span className="p-2 bg-purple-50 dark:bg-purple-500/10 rounded-lg text-purple-600 dark:text-purple-400">
-                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              </span>
-              Invoice History
-            </h1>
+    <div className="flex-1 space-y-6 pb-8">
+      {/* Header Card */}
+      <div className="animate-fade-in-up">
+        <div className="p-[1.5px] rounded-2xl animated-violet-border shadow-md shadow-violet-500/10 hover:shadow-xl hover:shadow-violet-500/15 hover:-translate-y-0.5 transition-all duration-300 group">
+          <div className="rounded-[14.5px] bg-white dark:bg-zinc-900 p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div>
+              <h1 className="text-2xl font-bold text-slate-800 dark:text-white flex items-center gap-3">
+                <span className="p-2.5 bg-violet-100 dark:bg-violet-900/30 rounded-xl text-violet-600 dark:text-violet-400 group-hover:bg-violet-600 group-hover:text-white group-hover:scale-110 group-hover:-rotate-6 group-hover:shadow-lg group-hover:shadow-violet-500/30 transition-all duration-300">
+                  <svg className="w-6 h-6 animate-icon-float transition-colors duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </span>
+                Invoice History
+              </h1>
+              <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">Review past transactions and generated invoices.</p>
+            </div>
+            <div className="flex gap-3 shrink-0">
+              <button onClick={() => navigate('/create-invoice')} className="btn-primary flex items-center gap-2 text-sm bg-violet-600 hover:bg-violet-700 text-white px-4 py-2.5 rounded-xl shadow-md shadow-violet-500/25 active:scale-95 transition-all">
+                <FilePlus size={16} /> Create Invoice
+              </button>
+              <button onClick={handleExport} className="btn-secondary flex items-center gap-2 text-sm px-4 py-2.5 rounded-xl hover:-translate-y-0.5 hover:border-violet-300 active:scale-95 transition-all">
+                <Download size={16} /> Export Record
+              </button>
+            </div>
           </div>
-          <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">Review past transactions and generated invoices.</p>
-        </div>
-        <div className="flex gap-2">
-          <button onClick={() => navigate('/create-invoice')} className="btn-primary flex items-center gap-2 text-sm bg-violet-600 hover:bg-violet-700 text-white px-4 py-2 rounded-xl transition-all">
-            <FilePlus size={16} /> Create Invoice
-          </button>
-          <button onClick={handleExport} className="btn-secondary flex items-center gap-2 text-sm px-4 py-2 rounded-xl border border-slate-200">
-            <Download size={16} /> Export Record
-          </button>
         </div>
       </div>
 
-      <div className="flex flex-col sm:flex-row gap-3">
-        <div className="relative flex-1">
-          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-          <input type="text" className="input-field pl-9" placeholder="Search invoices..." value={search} onChange={(e) => setSearch(e.target.value)} />
-        </div>
-        <div className="flex gap-2">
-          {['All', 'Paid', 'Unpaid', 'Overdue'].map(s => (
-            <button key={s} onClick={() => setStatusFilter(s)}
-              className={`px-4 py-2 rounded-xl text-sm font-medium transition-all border ${statusFilter === s ? 'bg-violet-600 border-violet-600 text-white shadow-sm' : 'bg-white dark:bg-dark-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-dark-700 hover:bg-slate-50 dark:hover:bg-dark-800/80'}`}>
-              {s}
-            </button>
-          ))}
-        </div>
-      </div>
+      {/* Unified Search, Filters & Table Card */}
+      <div className="animate-fade-in-up anim-delay-100">
+        <div className="p-[1.5px] rounded-2xl animated-violet-border shadow-md shadow-violet-500/10 hover:shadow-lg transition-all duration-300">
+          <div className="rounded-[14.5px] bg-white dark:bg-zinc-900 overflow-hidden">
+            <div className="p-4 sm:p-5 border-b border-slate-200/80 dark:border-dark-700 bg-slate-50/40 dark:bg-zinc-900/50 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <div className="relative flex-1">
+                <Search size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-violet-500/70" />
+                <input
+                  type="text"
+                  className="w-full pl-10 pr-4 py-2.5 bg-white dark:bg-dark-800/80 border-[1.5px] border-violet-300/90 dark:border-violet-500/40 hover:border-violet-400 focus:border-violet-600 focus:ring-2 focus:ring-violet-500/20 focus:outline-none rounded-xl text-sm text-slate-800 dark:text-white placeholder-slate-400 transition-all duration-200"
+                  placeholder="Search invoices..."
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                />
+              </div>
+              <div className="flex flex-wrap gap-2 shrink-0">
+                {['All', 'Paid', 'Unpaid', 'Overdue'].map(s => (
+                  <button key={s} onClick={() => setStatusFilter(s)}
+                    className={`w-24 py-2.5 text-center rounded-xl text-sm font-medium border-[1.5px] transition-all duration-200 active:scale-95 ${statusFilter === s ? 'bg-violet-600 border-violet-600 text-white shadow-md shadow-violet-500/25' : 'bg-white dark:bg-dark-800 text-slate-600 dark:text-slate-300 border-violet-300/90 dark:border-violet-500/40 hover:border-violet-500 hover:text-violet-600'}`}>
+                    {s}
+                  </button>
+                ))}
+              </div>
+            </div>
 
-      <div className="glass-card overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="bg-slate-50/50 dark:bg-dark-800/50 border-b border-slate-200 dark:border-dark-700">
-                <th className="p-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">S.No</th>
-                <th className="p-4 text-xs font-semibold text-slate-500 uppercase tracking-wider cursor-pointer hover:bg-slate-100 dark:hover:bg-dark-700" onClick={() => requestSort('date')}>
-                  <div className="flex items-center gap-1">Date {sortConfig.key === 'date' ? (sortConfig.direction === 'ascending' ? <ChevronUp size={14} /> : <ChevronDown size={14} />) : <ArrowUpDown size={14} className="opacity-50" />}</div>
-                </th>
-                <th className="p-4 text-xs font-semibold text-slate-500 uppercase tracking-wider cursor-pointer hover:bg-slate-100 dark:hover:bg-dark-700" onClick={() => requestSort('month')}>
-                  <div className="flex items-center gap-1">Month {sortConfig.key === 'month' ? (sortConfig.direction === 'ascending' ? <ChevronUp size={14} /> : <ChevronDown size={14} />) : <ArrowUpDown size={14} className="opacity-50" />}</div>
-                </th>
-                <th className="p-4 text-xs font-semibold text-slate-500 uppercase tracking-wider cursor-pointer hover:bg-slate-100 dark:hover:bg-dark-700" onClick={() => requestSort('id')}>
-                  <div className="flex items-center gap-1">Invoice ID {sortConfig.key === 'id' ? (sortConfig.direction === 'ascending' ? <ChevronUp size={14} /> : <ChevronDown size={14} />) : <ArrowUpDown size={14} className="opacity-50" />}</div>
-                </th>
-                <th className="p-4 text-xs font-semibold text-slate-500 uppercase tracking-wider cursor-pointer hover:bg-slate-100 dark:hover:bg-dark-700" onClick={() => requestSort('client')}>
-                  <div className="flex items-center gap-1">Client Name {sortConfig.key === 'client' ? (sortConfig.direction === 'ascending' ? <ChevronUp size={14} /> : <ChevronDown size={14} />) : <ArrowUpDown size={14} className="opacity-50" />}</div>
-                </th>
-                <th className="p-4 text-xs font-semibold text-slate-500 uppercase tracking-wider cursor-pointer hover:bg-slate-100 dark:hover:bg-dark-700" onClick={() => requestSort('total')}>
-                  <div className="flex items-center gap-1">Total Amount {sortConfig.key === 'total' ? (sortConfig.direction === 'ascending' ? <ChevronUp size={14} /> : <ChevronDown size={14} />) : <ArrowUpDown size={14} className="opacity-50" />}</div>
-                </th>
-                <th className="p-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Status</th>
-                <th className="p-4 text-xs font-semibold text-slate-500 uppercase tracking-wider text-right">Actions</th>
-              </tr>
-            </thead>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="bg-violet-50/90 dark:bg-violet-900/25 border-b border-violet-200/80 dark:border-violet-500/20 text-violet-700 dark:text-violet-300">
+                    <th className="p-4 text-xs font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wider">S.No</th>
+                    <th className="p-4 text-xs font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wider cursor-pointer hover:bg-violet-100/70 dark:hover:bg-violet-900/40" onClick={() => requestSort('date')}>Date</th>
+                    <th className="p-4 text-xs font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wider cursor-pointer hover:bg-violet-100/70 dark:hover:bg-violet-900/40" onClick={() => requestSort('month')}>Month</th>
+                    <th className="p-4 text-xs font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wider cursor-pointer hover:bg-violet-100/70 dark:hover:bg-violet-900/40" onClick={() => requestSort('id')}>Invoice ID</th>
+                    <th className="p-4 text-xs font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wider cursor-pointer hover:bg-violet-100/70 dark:hover:bg-violet-900/40" onClick={() => requestSort('client')}>Client Name</th>
+                    <th className="p-4 text-xs font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wider cursor-pointer hover:bg-violet-100/70 dark:hover:bg-violet-900/40" onClick={() => requestSort('total')}>Total Amount</th>
+                    <th className="p-4 text-xs font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wider">Status</th>
+                    <th className="p-4 text-xs font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wider text-right">Actions</th>
+                  </tr>
+                </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-dark-800">
               {sortedAndFiltered.length === 0 ? (
                 <tr><td colSpan={8} className="p-8 text-center text-slate-400">No invoices in history.</td></tr>
               ) : sortedAndFiltered.map((inv, index) => (
-                <tr key={inv.id} className="hover:bg-slate-50/50 dark:hover:bg-dark-800/50 transition-colors">
+                <tr key={inv.id} className={`${index % 2 === 0 ? 'bg-white dark:bg-zinc-900' : 'bg-violet-100/60 dark:bg-violet-950/35'} hover:bg-violet-100 dark:hover:bg-violet-900/45 transition-colors`}>
                   <td className="p-4 text-sm text-slate-500 font-medium">{index + 1}</td>
                   <td className="p-4 text-sm text-slate-500">
                     {editingId === inv.id ? (
@@ -560,6 +561,8 @@ export default function InvoiceHistory() {
               ))}
             </tbody>
           </table>
+            </div>
+          </div>
         </div>
       </div>
 

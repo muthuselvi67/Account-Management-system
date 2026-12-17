@@ -1,6 +1,6 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import ViewModal from '../components/ViewModal';
-import { Scissors, X, Plus, Search, Calendar, Hash, Building2, FileCheck, DollarSign, Activity, AlignLeft, Check, Eye, Trash2, ArrowLeft, FileText } from 'lucide-react';
+import { Scissors, X, Plus, Search, Calendar, Hash, Building2, FileCheck, DollarSign, Activity, AlignLeft, Check, Eye, Trash2, ArrowLeft, FileText , Edit2 , Save } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 export default function ClientTDS() {
@@ -18,7 +18,7 @@ export default function ClientTDS() {
 
   const [formData, setFormData] = useState({
     date: new Date().toISOString().split('T')[0],
-    refNumber: `TDS-${Math.floor(Math.random() * 9000) + 1000}`,
+    refNumber: '',
     clientName: '',
     relatedInvoice: '',
     invoiceAmount: '',
@@ -42,7 +42,7 @@ export default function ClientTDS() {
     setEditingId(null);
     setFormData({
       date: new Date().toISOString().split('T')[0],
-      refNumber: `TDS-${Math.floor(Math.random() * 9000) + 1000}`,
+      refNumber: '',
       clientName: '',
       relatedInvoice: '',
       invoiceAmount: '',
@@ -64,12 +64,17 @@ export default function ClientTDS() {
     e.preventDefault();
     if (!formData.clientName || !formData.tdsAmount) return;
 
+    const prepared = {
+      ...formData,
+      refNumber: formData.refNumber.trim() || `TDS-${Math.floor(Math.random() * 9000) + 1000}`,
+    };
+
     if (editingId) {
-      setRecords(prev => prev.map(r => r.id === editingId ? { ...r, ...formData } : r));
+      setRecords(prev => prev.map(r => r.id === editingId ? { ...r, ...prepared } : r));
     } else {
       const newRecord = {
         id: Date.now().toString(),
-        ...formData
+        ...prepared
       };
       setRecords(prev => [newRecord, ...prev]);
     }
@@ -80,7 +85,7 @@ export default function ClientTDS() {
     // Reset form
     setFormData({
       date: new Date().toISOString().split('T')[0],
-      refNumber: `TDS-${Math.floor(Math.random() * 9000) + 1000}`,
+      refNumber: '',
       clientName: '',
       relatedInvoice: '',
       invoiceAmount: '',
@@ -114,141 +119,158 @@ export default function ClientTDS() {
 
   return (
     <div className="flex-1 space-y-6 p-2 sm:p-4">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-slate-800 dark:text-white flex items-center gap-3">
-            <div className="p-2 bg-violet-100 dark:bg-violet-900/30 rounded-lg">
-              <Scissors className="text-violet-600 dark:text-violet-400" size={28} />
+      {/* Header Card */}
+      <div className="animate-fade-in-up">
+        <div className="group p-[1.5px] rounded-2xl animated-violet-border shadow-md hover:shadow-xl hover:shadow-violet-500/15 transition-all duration-300">
+          <div className="rounded-[14.5px] bg-white dark:bg-zinc-900 p-5 sm:p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div>
+              <h1 className="text-2xl font-bold text-slate-800 dark:text-white flex items-center gap-3">
+                <div className="p-2.5 bg-violet-100 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400 group-hover:bg-violet-600 group-hover:text-white group-hover:scale-110 group-hover:-rotate-6 group-hover:shadow-lg group-hover:shadow-violet-500/30 rounded-xl transition-all duration-300">
+                  <Scissors size={24} className="animate-icon-float transition-colors duration-300" />
+                </div>
+                Client TDS
+              </h1>
+              <p className="text-slate-500 dark:text-slate-400 text-sm mt-1 max-w-xl">
+                Track and manage Tax Deducted at Source (TDS) by your clients.
+              </p>
             </div>
-            Client TDS
-          </h1>
-          <p className="text-slate-500 dark:text-slate-400 text-sm mt-2 max-w-xl">
-            Track and manage Tax Deducted at Source (TDS) by your clients.
-          </p>
-        </div>
-        <button 
-          onClick={openAddModal}
-          className="bg-violet-600 hover:bg-violet-700 text-white px-5 py-2.5 rounded-xl font-medium flex items-center gap-2 transition-all shadow-sm shadow-violet-600/20 active:scale-95"
-        >
-          <Plus size={20} />
-          <span>Add Record</span>
-        </button>
-      </div>
-
-      {/* Toolbar */}
-      <div className="bg-white dark:bg-dark-900 p-4 rounded-[16px] border border-slate-200 dark:border-dark-800 flex flex-col sm:flex-row gap-4 justify-between">
-        <div className="relative w-full sm:w-96">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={20} />
-          <input 
-            type="text"
-            placeholder="Search by client, invoice or ref..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-dark-800 border border-slate-200 dark:border-dark-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/50 dark:text-white"
-          />
-        </div>
-      </div>
-
-      {/* Data View */}
-      {filteredRecords.length === 0 ? (
-        <div className="bg-white dark:bg-dark-900 rounded-[20px] border border-slate-200 dark:border-dark-800 p-12 text-center shadow-sm">
-          <div className="w-20 h-20 bg-violet-50 dark:bg-violet-900/20 rounded-full flex items-center justify-center mx-auto mb-5 text-violet-500">
-            <Scissors size={36} />
-          </div>
-          <h3 className="text-xl font-bold text-slate-800 dark:text-white mb-2">No TDS records found</h3>
-          <p className="text-slate-500 dark:text-slate-400 max-w-md mx-auto mb-6">
-            {searchQuery ? "No records match your search criteria." : "You haven't logged any TDS deductions yet. Click the button above to log one."}
-          </p>
-          {!searchQuery && (
             <button 
               onClick={openAddModal}
-              className="text-violet-600 dark:text-violet-400 font-medium hover:underline flex items-center gap-1 mx-auto"
+              className="btn-primary group/btn px-5 py-2.5 rounded-xl font-medium flex items-center gap-2 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-violet-500/30 active:translate-y-0 active:scale-95 transition-all duration-300"
             >
-              <Plus size={16} /> Log your first TDS record
+              <Plus size={20} className="transition-transform duration-300 group-hover/btn:rotate-90" />
+              <span>Add Record</span>
             </button>
-          )}
-        </div>
-      ) : (
-        <div className="bg-white dark:bg-dark-900 rounded-[20px] border border-slate-200 dark:border-dark-800 overflow-hidden shadow-sm">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
-              <thead>
-                <tr className="bg-slate-50 dark:bg-dark-800/50 border-b border-slate-200 dark:border-dark-700">
-                  <th className="py-4 px-6 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Date & Ref</th>
-                  <th className="py-4 px-6 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Client & Invoice Ref</th>
-                  <th className="py-4 px-6 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">TDS Section & Amount</th>
-                  <th className="py-4 px-6 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Status</th>
-                  <th className="py-4 px-6 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-dark-800">
-                {filteredRecords.map((record) => (
-                  <tr key={record.id} className="hover:bg-slate-50/80 dark:hover:bg-dark-800/50 transition-colors">
-                    <td className="py-4 px-6">
-                      <div className="font-semibold text-slate-800 dark:text-white">{record.refNumber}</div>
-                      <div className="text-xs text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-1">
-                        <Calendar size={12} />
-                        {new Date(record.date).toLocaleDateString()}
-                      </div>
-                    </td>
-                    <td className="py-4 px-6">
-                      <div className="font-medium text-slate-800 dark:text-white">{record.clientName}</div>
-                      <div className="text-xs text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-1">
-                         INV: {record.relatedInvoice || 'N/A'}
-                      </div>
-                    </td>
-                    <td className="py-4 px-6">
-                      <div className="font-semibold text-violet-600 dark:text-violet-400">
-                        ₹{parseFloat(record.tdsAmount || 0).toLocaleString(undefined, {minimumFractionDigits: 2})}
-                      </div>
-                      <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                        Sec: {record.tdsSection}
-                      </div>
-                    </td>
-                    <td className="py-4 px-6">
-                      {getStatusBadge(record.status)}
-                    </td>
-                    <td className="py-4 px-6 text-right"><div className="flex items-center justify-end gap-1">
-                        <button 
-                        onClick={() => handleEdit(record)}
-                        className="p-2 text-slate-400 hover:text-violet-600 hover:bg-violet-50 dark:hover:bg-violet-900/20 rounded-lg transition-colors inline-flex mr-1"
-                        title="Edit TDS Record"
-                      >
-                        <span className="text-sm font-medium">Edit</span>
-                      </button>
-                      <button 
-                        onClick={() => deleteRecord(record.id)}
-                        className="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors inline-flex"
-                        title="Delete TDS Record"
-                      >
-                        <Trash2 size={18} />
-                      </button></div></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
           </div>
         </div>
-      )}
+      </div>
+
+      {/* Unified Search + Data Card */}
+      <div className="animate-fade-in-up anim-delay-100">
+        <div className="p-[1.5px] rounded-2xl animated-violet-border shadow-md hover:shadow-xl hover:shadow-violet-500/15 transition-all duration-300">
+          <div className="rounded-[14.5px] bg-white dark:bg-zinc-900 overflow-hidden">
+            <div className="p-4 sm:p-5 border-b border-violet-100/80 dark:border-dark-800">
+              <div className="relative w-full">
+                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-violet-400" size={18} />
+                <input 
+                  type="text"
+                  placeholder="Search by client, invoice or ref..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="input-field pl-10 border-[1.5px] border-violet-300/90 dark:border-violet-500/30 focus:border-violet-500"
+                />
+              </div>
+            </div>
+
+            {filteredRecords.length === 0 ? (
+              <div className="p-12 text-center">
+                <div className="w-20 h-20 bg-violet-100 dark:bg-violet-900/30 rounded-full flex items-center justify-center mx-auto mb-5 text-violet-600 dark:text-violet-400">
+                  <Scissors size={36} className="animate-icon-float" />
+                </div>
+                <h3 className="text-xl font-bold text-slate-800 dark:text-white mb-2">No TDS records found</h3>
+                <p className="text-slate-500 dark:text-slate-400 max-w-md mx-auto mb-6">
+                  {searchQuery ? "No records match your search criteria." : "You haven't logged any TDS deductions yet. Click the button above to log one."}
+                </p>
+                {!searchQuery && (
+                  <button 
+                    onClick={openAddModal}
+                    className="text-violet-600 dark:text-violet-400 font-semibold hover:underline flex items-center gap-1 mx-auto"
+                  >
+                    <Plus size={16} /> Log your first TDS record
+                  </button>
+                )}
+              </div>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="bg-violet-50/90 dark:bg-violet-900/25 border-b border-violet-200/80 dark:border-violet-500/20">
+                      <th className="py-4 px-6 text-xs font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wider">Date & Ref</th>
+                      <th className="py-4 px-6 text-xs font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wider">Client & Invoice Ref</th>
+                      <th className="py-4 px-6 text-xs font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wider">TDS Section & Amount</th>
+                      <th className="py-4 px-6 text-xs font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wider">Status</th>
+                      <th className="py-4 px-6 text-xs font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wider text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-violet-100/80 dark:divide-dark-800">
+                    {filteredRecords.map((record, idx) => (
+                      <tr key={record.id} className={`${idx % 2 === 0 ? 'bg-white dark:bg-zinc-900' : 'bg-violet-100/60 dark:bg-violet-950/35'} hover:bg-violet-100 dark:hover:bg-violet-900/45 transition-colors`}>
+                        <td className="py-4 px-6">
+                          <div className="font-mono text-sm font-bold text-violet-700 dark:text-violet-400">{record.refNumber}</div>
+                          <div className="text-xs text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-1">
+                            <Calendar size={12} />
+                            {new Date(record.date).toLocaleDateString()}
+                          </div>
+                        </td>
+                        <td className="py-4 px-6">
+                          <div className="font-semibold text-slate-800 dark:text-white">{record.clientName}</div>
+                          <div className="text-xs text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-1">
+                             INV: {record.relatedInvoice || 'N/A'}
+                          </div>
+                        </td>
+                        <td className="py-4 px-6">
+                          <div className="font-bold text-violet-600 dark:text-violet-400">
+                            ₹{parseFloat(record.tdsAmount || 0).toLocaleString(undefined, {minimumFractionDigits: 2})}
+                          </div>
+                          <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                            Sec: {record.tdsSection}
+                          </div>
+                        </td>
+                        <td className="py-4 px-6">
+                          {getStatusBadge(record.status)}
+                        </td>
+                        <td className="py-4 px-6 text-right">
+                          <div className="flex items-center justify-end gap-1">
+                            <button 
+                              onClick={() => handleEdit(record)}
+                              className="p-2 text-violet-600 dark:text-violet-400 hover:bg-violet-100/80 dark:hover:bg-violet-900/30 hover:scale-110 active:scale-95 rounded-lg transition-all duration-200 inline-flex items-center justify-center"
+                              title="Edit TDS Record"
+                            >
+                              <Edit2 size={16} />
+                            </button>
+                            <button 
+                              onClick={() => deleteRecord(record.id)}
+                              className="p-2 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 hover:scale-110 active:scale-95 hover-trash-wiggle rounded-lg transition-all duration-200 inline-flex items-center justify-center"
+                              title="Delete TDS Record"
+                            >
+                              <Trash2 size={16} />
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
 
       {/* Add Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="bg-white dark:bg-dark-900 rounded-[24px] w-full max-w-3xl shadow-2xl border border-slate-200 dark:border-dark-800 flex flex-col max-h-[90vh]">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm animate-fade-in">
+          <div className="animate-scale-in w-full max-w-3xl">
+            <div className="group/modal p-[1.5px] rounded-[25.5px] animated-violet-border shadow-2xl shadow-violet-500/20">
+              <div className="modal-animated-bg rounded-[24px] flex flex-col max-h-[90vh] overflow-hidden">
             
-            <div className="flex items-start justify-between p-6 pb-2 shrink-0">
-              <div>
-                <h2 className="text-xl font-bold text-slate-800 dark:text-white">
-                  {editingId ? 'Edit TDS Record' : 'Log TDS Deduction'}
-                </h2>
-                <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-                  {editingId ? 'Update the details for this TDS record.' : 'Fill in the details to record TDS deducted by a client.'}
-                </p>
+            <div className="flex items-start justify-between p-6 pb-3 border-b border-violet-100/80 dark:border-dark-800 shrink-0">
+              <div className="flex items-center gap-3.5">
+                <div className="p-2.5 bg-violet-100 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400 group-hover/modal:bg-violet-600 group-hover/modal:text-white group-hover/modal:scale-110 group-hover/modal:-rotate-6 group-hover/modal:shadow-lg group-hover/modal:shadow-violet-500/30 rounded-xl transition-all duration-300">
+                  <Scissors size={22} className="animate-icon-float transition-colors duration-300" />
+                </div>
+                <div>
+                  <h2 className="text-xl font-bold text-slate-800 dark:text-white">
+                    {editingId ? 'Edit TDS Record' : 'Log TDS Deduction'}
+                  </h2>
+                  <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+                    {editingId ? 'Update the details for this TDS record.' : 'Fill in the details to record TDS deducted by a client.'}
+                  </p>
+                </div>
               </div>
               <button 
                 onClick={() => setIsModalOpen(false)}
-                className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors p-1"
+                className="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-500/15 hover:rotate-90 hover:scale-110 active:scale-90 transition-all duration-300"
               >
                 <X size={20} strokeWidth={2} />
               </button>
@@ -268,7 +290,7 @@ export default function ClientTDS() {
                     value={formData.date}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-4 py-2.5 bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/50 dark:text-white [&::-webkit-calendar-picker-indicator]:dark:invert"
+                    className="w-full px-4 py-2.5 bg-white dark:bg-dark-900 border-[1.5px] border-violet-300/90 dark:border-violet-500/30 hover:border-violet-400 focus:border-violet-500 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/30 transition-colors dark:text-white [&::-webkit-calendar-picker-indicator]:dark:invert"
                   />
                 </div>
                 
@@ -280,10 +302,10 @@ export default function ClientTDS() {
                   <input 
                     type="text" 
                     name="refNumber"
+                    placeholder="e.g. TDS-2026-001"
                     value={formData.refNumber}
                     onChange={handleInputChange}
-                    required
-                    className="w-full px-4 py-2.5 bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/50 dark:text-white"
+                    className="w-full px-4 py-2.5 bg-white dark:bg-dark-900 border-[1.5px] border-violet-300/90 dark:border-violet-500/30 hover:border-violet-400 focus:border-violet-500 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/30 transition-colors dark:text-white placeholder-slate-400"
                   />
                 </div>
 
@@ -295,10 +317,11 @@ export default function ClientTDS() {
                   <input 
                     type="text" 
                     name="clientName"
+                    placeholder="e.g. Acme Technologies Pvt Ltd"
                     value={formData.clientName}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-4 py-2.5 bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/50 dark:text-white"
+                    className="w-full px-4 py-2.5 bg-white dark:bg-dark-900 border-[1.5px] border-violet-300/90 dark:border-violet-500/30 hover:border-violet-400 focus:border-violet-500 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/30 transition-colors dark:text-white placeholder-slate-400"
                   />
                 </div>
 
@@ -310,9 +333,10 @@ export default function ClientTDS() {
                   <input 
                     type="text" 
                     name="relatedInvoice"
+                    placeholder="e.g. INV-2026-001"
                     value={formData.relatedInvoice}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2.5 bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/50 dark:text-white"
+                    className="w-full px-4 py-2.5 bg-white dark:bg-dark-900 border-[1.5px] border-violet-300/90 dark:border-violet-500/30 hover:border-violet-400 focus:border-violet-500 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/30 transition-colors dark:text-white placeholder-slate-400"
                   />
                 </div>
                 
@@ -325,7 +349,7 @@ export default function ClientTDS() {
                     name="tdsSection"
                     value={formData.tdsSection}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2.5 bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/50 dark:text-white"
+                    className="w-full px-4 py-2.5 bg-white dark:bg-dark-900 border-[1.5px] border-violet-300/90 dark:border-violet-500/30 hover:border-violet-400 focus:border-violet-500 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/30 transition-colors dark:text-white"
                   >
                     <option value="194C (Contractor)">194C (Contractor)</option>
                     <option value="194J (Professional)">194J (Professional)</option>
@@ -343,16 +367,17 @@ export default function ClientTDS() {
                   <input 
                     type="number" 
                     name="tdsAmount"
+                    placeholder="e.g. 5000"
                     value={formData.tdsAmount}
                     onChange={handleInputChange}
                     required
                     min="0"
                     step="0.01"
-                    className="w-full px-4 py-2.5 bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/50 dark:text-white"
+                    className="w-full px-4 py-2.5 bg-white dark:bg-dark-900 border-[1.5px] border-violet-300/90 dark:border-violet-500/30 hover:border-violet-400 focus:border-violet-500 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/30 transition-colors dark:text-white placeholder-slate-400"
                   />
                 </div>
 
-                <div className="space-y-1.5">
+                <div className="space-y-1.5 sm:col-span-2">
                   <label className="flex items-center gap-2 text-sm font-medium text-slate-700 dark:text-slate-300">
                     <Activity size={16} className="text-violet-500" />
                     <span>Status</span>
@@ -361,7 +386,7 @@ export default function ClientTDS() {
                     name="status"
                     value={formData.status}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2.5 bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/50 dark:text-white"
+                    className="w-full px-4 py-2.5 bg-white dark:bg-dark-900 border-[1.5px] border-violet-300/90 dark:border-violet-500/30 hover:border-violet-400 focus:border-violet-500 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/30 transition-colors dark:text-white"
                   >
                     <option value="Pending Cert">Pending Cert</option>
                     <option value="Cert Received">Cert Received</option>
@@ -377,33 +402,36 @@ export default function ClientTDS() {
                   <textarea 
                     name="notes"
                     rows={3}
+                    placeholder="Enter Form 16A details, TAN, or filing remarks..."
                     value={formData.notes}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2.5 bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/50 dark:text-white resize-none"
+                    className="w-full px-4 py-2.5 bg-white dark:bg-dark-900 border-[1.5px] border-violet-300/90 dark:border-violet-500/30 hover:border-violet-400 focus:border-violet-500 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/30 transition-colors dark:text-white placeholder-slate-400 resize-none"
                   ></textarea>
                 </div>
 
               </div>
             </form>
 
-            <div className="p-6 pt-2 shrink-0 flex justify-end gap-3">
+            <div className="p-6 pt-3 border-t border-violet-100/80 dark:border-dark-800 shrink-0 flex justify-end gap-3">
               <button 
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="px-5 py-2.5 rounded-xl font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-700 hover:bg-slate-50 dark:hover:bg-dark-800 transition-colors"
+                className="px-5 py-2.5 rounded-xl font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-700 hover:bg-slate-100 dark:hover:bg-dark-800 hover:border-slate-300 hover:-translate-y-0.5 active:scale-95 transition-all duration-200"
               >
                 Cancel
               </button>
               <button 
                 onClick={handleSubmit}
                 disabled={!formData.clientName || !formData.tdsAmount}
-                className="flex items-center gap-2 bg-violet-600 hover:bg-violet-700 disabled:opacity-50 disabled:cursor-not-allowed text-white px-6 py-2.5 rounded-xl font-medium transition-colors shadow-sm shadow-violet-600/20"
+                className="group/save flex items-center gap-2 bg-violet-600 hover:bg-violet-700 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 text-white px-6 py-2.5 rounded-xl font-medium transition-all duration-200 shadow-md shadow-violet-600/25 hover:shadow-lg hover:shadow-violet-600/35 hover:-translate-y-0.5 active:scale-95"
               >
-                <Check size={18} />
+                <Save size={18} className="transition-transform duration-200 group-hover/save:scale-110" />
                 <span>{editingId ? 'Update TDS Record' : 'Save TDS Record'}</span>
               </button>
             </div>
             
+              </div>
+            </div>
           </div>
         </div>
       )}

@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import ViewModal from '../components/ViewModal';
 import { useNavigate } from 'react-router-dom';
 import { LogIn, Eye, EyeOff } from 'lucide-react';
@@ -21,7 +21,8 @@ export default function Login() {
     // Simulate API call and check credentials
     setTimeout(() => {
       setIsLoading(false);
-      const isValidAdmin = email === 'admin@gmail.com' && password === '12345678';
+      const validEmails = ['admin@gmail.com', 'admin@learnlike.in'];
+      const isValidAdmin = validEmails.includes(email.toLowerCase().trim()) && password === '12345678';
       if (isValidAdmin) {
         localStorage.setItem('userRole', 'Admin');
         navigate('/');

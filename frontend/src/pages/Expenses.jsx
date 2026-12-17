@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import ViewModal from '../components/ViewModal';
-import { Plus, TrendingDown, Receipt, Building, Lightbulb, Wifi, Megaphone, MoreVertical, X, Trash2, Edit2 } from 'lucide-react';
+import { Plus, TrendingDown, Receipt, Building, Lightbulb, Wifi, Megaphone, MoreVertical, X, Trash2, Edit2, Save } from 'lucide-react';
 
 export default function Expenses() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -9,6 +9,7 @@ export default function Expenses() {
   const [activeMenu, setActiveMenu] = useState(null);
   const [editingExpenseId, setEditingExpenseId] = useState(null);
   const [deleteConfirmId, setDeleteConfirmId] = useState(null);
+  const [periodFilter, setPeriodFilter] = useState('');
   
   const [expenses, setExpenses] = useState([
     { id: 'EXP-101', category: 'Office Rent', amount: '₹15,000', date: 'Jul 01, 2026', desc: 'July Month Rent' },
@@ -93,76 +94,124 @@ export default function Expenses() {
     }
   };
 
+  const filteredExpenses = expenses.filter(exp => {
+    if (!periodFilter.trim()) return true;
+    const q = periodFilter.toLowerCase();
+    return (
+      exp.date.toLowerCase().includes(q) ||
+      exp.category.toLowerCase().includes(q) ||
+      exp.desc.toLowerCase().includes(q) ||
+      exp.id.toLowerCase().includes(q)
+    );
+  });
+
   return (
     <div className="space-y-6 pb-8">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Expense Management</h1>
-          <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">Track company expenses and overheads.</p>
+      {/* Header Card */}
+      <div className="animate-fade-in-up">
+        <div className="p-[1.5px] rounded-2xl animated-violet-border shadow-md shadow-violet-500/10 hover:shadow-xl hover:shadow-violet-500/15 hover:-translate-y-0.5 transition-all duration-300 group">
+          <div className="rounded-[14.5px] bg-white dark:bg-zinc-900 p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div>
+              <h1 className="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-3">
+                <div className="p-2.5 bg-violet-100 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400 group-hover:bg-violet-600 group-hover:text-white group-hover:scale-110 group-hover:-rotate-6 group-hover:shadow-lg group-hover:shadow-violet-500/30 rounded-xl transition-all duration-300">
+                  <Receipt size={24} className="animate-icon-float transition-colors duration-300" />
+                </div>
+                Expense Management
+              </h1>
+              <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">Track company expenses and overheads.</p>
+            </div>
+            <div className="flex items-center gap-3 shrink-0">
+              <input
+                type="text"
+                value={periodFilter}
+                onChange={(e) => setPeriodFilter(e.target.value)}
+                placeholder="Type month / year..."
+                className="w-44 px-3.5 py-2.5 bg-white dark:bg-dark-800/80 border-[1.5px] border-violet-300/90 dark:border-violet-500/40 hover:border-violet-400 focus:border-violet-600 focus:ring-2 focus:ring-violet-500/20 focus:outline-none rounded-xl text-sm font-medium text-slate-800 dark:text-white placeholder-slate-400 transition-all duration-200"
+              />
+              <button onClick={() => {
+                setEditingExpenseId(null);
+                setNewExpense({ category: '', amount: '', date: '', desc: '' });
+                setIsModalOpen(true);
+              }} className="btn-primary flex items-center gap-2 group/btn active:scale-95 shadow-violet-500/25 shrink-0">
+                <TrendingDown size={18} className="transition-transform duration-200 group-hover/btn:scale-110" />
+                <span>Add Expense</span>
+              </button>
+            </div>
+          </div>
         </div>
-        <button onClick={() => {
-          setEditingExpenseId(null);
-          setNewExpense({ category: '', amount: '', date: '', desc: '' });
-          setIsModalOpen(true);
-        }} className="btn-primary flex items-center gap-2">
-          <TrendingDown size={18} />
-          <span>Add Expense</span>
-        </button>
       </div>
 
-      <div className="glass-card overflow-hidden">
-        <div className="p-6 border-b border-slate-200 dark:border-dark-700 flex justify-between items-center bg-slate-50/50 dark:bg-dark-800/50">
-          <h3 className="text-lg font-bold text-slate-800 dark:text-white flex items-center gap-2">
-            <Receipt size={20} className="text-slate-400" />
-            Recent Expenses
-          </h3>
-          <select className="input-field py-1.5 text-sm w-auto">
-            <option>This Month</option>
-            <option>Last Month</option>
-            <option>This Year</option>
-          </select>
-        </div>
-        <div className="divide-y divide-slate-100 dark:divide-dark-700/50">
-          {expenses.map((exp, idx) => (
-            <div key={idx} className="p-4 sm:p-6 flex items-center justify-between hover:bg-slate-50 dark:hover:bg-dark-800/50 transition-colors">
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-slate-100 dark:bg-dark-800 flex items-center justify-center">
-                  {getCategoryIcon(exp.category)}
-                </div>
-                <div>
-                  <h4 className="text-base font-semibold text-slate-900 dark:text-white">{exp.category}</h4>
-                  <p className="text-sm text-slate-500 dark:text-slate-400">{exp.desc} • {exp.date}</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-6">
-                <span className="text-lg font-bold text-slate-900 dark:text-white">{exp.amount}</span>
-                <div className="relative">
-                  <button onClick={() => setActiveMenu(activeMenu === exp.id ? null : exp.id)} className="p-2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
-                    <MoreVertical size={20} />
-                  </button>
-                  {activeMenu === exp.id && (
-                    <div className="absolute right-0 mt-2 w-36 bg-white dark:bg-dark-800 rounded-xl shadow-lg border border-slate-100 dark:border-dark-700 overflow-hidden z-10 animate-fade-in">
-                      <button 
-                        onClick={() => handleEditClick(exp)}
-                        className="w-full text-left px-4 py-2.5 text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-dark-700/50 transition-colors flex items-center gap-2 font-medium border-b border-slate-100 dark:border-dark-700"
-                      >
-                        <Edit2 size={16} /> Edit
-                      </button>
-                      <button 
-                        onClick={() => {
-                          setDeleteConfirmId(exp.id);
-                          setActiveMenu(null);
-                        }}
-                        className="w-full text-left px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors flex items-center gap-2 font-medium"
-                      >
-                        <Trash2 size={16} /> Delete
-                      </button>
-                    </div>
+      {/* Expenses Table Card */}
+      <div className="animate-fade-in-up anim-delay-100">
+        <div className="p-[1.5px] rounded-2xl animated-violet-border shadow-md shadow-violet-500/10 hover:shadow-lg transition-all duration-300">
+          <div className="rounded-[14.5px] bg-white dark:bg-zinc-900 overflow-hidden">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="bg-violet-50/90 dark:bg-violet-900/25 border-b border-violet-200/80 dark:border-violet-500/20">
+                    <th className="py-4 px-6 text-xs font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wider">Expense ID</th>
+                    <th className="py-4 px-6 text-xs font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wider">Category</th>
+                    <th className="py-4 px-6 text-xs font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wider">Description</th>
+                    <th className="py-4 px-6 text-xs font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wider">Date</th>
+                    <th className="py-4 px-6 text-xs font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wider">Amount</th>
+                    <th className="py-4 px-6 text-xs font-bold text-violet-700 dark:text-violet-300 uppercase tracking-wider text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 dark:divide-dark-800">
+                  {filteredExpenses.length > 0 ? (
+                    filteredExpenses.map((exp, idx) => (
+                      <tr key={exp.id} className={`${idx % 2 === 0 ? 'bg-white dark:bg-zinc-900' : 'bg-violet-100/60 dark:bg-violet-950/35'} hover:bg-violet-100 dark:hover:bg-violet-900/45 transition-colors group`}>
+                        <td className="py-4 px-6 font-mono text-sm font-semibold text-violet-600 dark:text-violet-400 whitespace-nowrap">
+                          {exp.id}
+                        </td>
+                        <td className="py-4 px-6 whitespace-nowrap">
+                          <div className="flex items-center gap-3">
+                            <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-dark-800 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-110">
+                              {getCategoryIcon(exp.category)}
+                            </div>
+                            <span className="text-sm font-semibold text-slate-900 dark:text-white">{exp.category}</span>
+                          </div>
+                        </td>
+                        <td className="py-4 px-6 text-sm text-slate-600 dark:text-slate-400">
+                          {exp.desc}
+                        </td>
+                        <td className="py-4 px-6 text-sm text-slate-500 dark:text-slate-400 whitespace-nowrap">
+                          {exp.date}
+                        </td>
+                        <td className="py-4 px-6 text-sm font-bold text-slate-900 dark:text-white whitespace-nowrap">
+                          {exp.amount}
+                        </td>
+                        <td className="py-4 px-6 text-right whitespace-nowrap">
+                          <div className="inline-flex items-center gap-1">
+                            <button
+                              onClick={() => handleEditClick(exp)}
+                              className="p-2 text-slate-400 hover:text-violet-600 hover:bg-violet-50 dark:hover:bg-violet-900/20 hover:scale-110 active:scale-90 rounded-lg transition-all duration-200"
+                              title="Edit Expense"
+                            >
+                              <Edit2 size={16} />
+                            </button>
+                            <button
+                              onClick={() => setDeleteConfirmId(exp.id)}
+                              className="hover-trash-wiggle p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 hover:scale-110 active:scale-90 rounded-lg transition-all duration-200"
+                              title="Delete Expense"
+                            >
+                              <Trash2 size={16} />
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))
+                  ) : (
+                    <tr>
+                      <td colSpan="6" className="py-10 px-6 text-center text-slate-500 dark:text-slate-400">
+                        No expenses found
+                      </td>
+                    </tr>
                   )}
-                </div>
-              </div>
+                </tbody>
+              </table>
             </div>
-          ))}
+          </div>
         </div>
       </div>
 
@@ -170,33 +219,45 @@ export default function Expenses() {
       {/* Add Expense Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4 animate-fade-in">
-          <div className="bg-white dark:bg-dark-900 rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
-            <div className="p-5 border-b border-slate-100 dark:border-dark-800 flex justify-between items-center">
-              <h2 className="text-lg font-bold text-slate-800 dark:text-white">{editingExpenseId ? 'Edit Expense' : 'Add New Expense'}</h2>
-              <button onClick={() => { setIsModalOpen(false); setEditingExpenseId(null); }} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+          <div className="animate-scale-in w-full max-w-md">
+            <div className="group/modal p-[1.5px] rounded-[25.5px] animated-violet-border shadow-2xl shadow-violet-500/20">
+              <div className="modal-animated-bg rounded-[24px] w-full overflow-hidden">
+            <div className="p-5 border-b border-violet-100/80 dark:border-dark-800 flex justify-between items-center">
+              <div className="flex items-center gap-3">
+                <div className="p-2 bg-violet-100 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400 group-hover/modal:bg-violet-600 group-hover/modal:text-white group-hover/modal:scale-110 group-hover/modal:-rotate-6 group-hover/modal:shadow-lg group-hover/modal:shadow-violet-500/30 rounded-xl transition-all duration-300">
+                  <Receipt size={20} className="animate-icon-float transition-colors duration-300" />
+                </div>
+                <h2 className="text-lg font-bold text-slate-800 dark:text-white">{editingExpenseId ? 'Edit Expense' : 'Add New Expense'}</h2>
+              </div>
+              <button onClick={() => { setIsModalOpen(false); setEditingExpenseId(null); }} className="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-500/15 hover:rotate-90 hover:scale-110 active:scale-90 transition-all duration-300">
                 <X size={20} />
               </button>
             </div>
             <div className="p-6 space-y-4">
               <div>
                 <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Category</label>
-                <input type="text" className="input-field" value={newExpense.category} onChange={(e) => setNewExpense({ ...newExpense, category: e.target.value })} />
+                <input type="text" placeholder="e.g. Office Rent, Utilities, Marketing..." className="input-field bg-white dark:bg-dark-900 border-[1.5px] border-violet-300/90 dark:border-violet-500/30 hover:border-violet-400 focus:border-violet-500 placeholder-slate-400" value={newExpense.category} onChange={(e) => setNewExpense({ ...newExpense, category: e.target.value })} />
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Amount (₹)</label>
-                  <input type="text" className="input-field" value={newExpense.amount} onChange={(e) => setNewExpense({ ...newExpense, amount: e.target.value })} />
+                  <input type="text" placeholder="e.g. 15000" className="input-field bg-white dark:bg-dark-900 border-[1.5px] border-violet-300/90 dark:border-violet-500/30 hover:border-violet-400 focus:border-violet-500 placeholder-slate-400" value={newExpense.amount} onChange={(e) => setNewExpense({ ...newExpense, amount: e.target.value })} />
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Date</label>
-                  <input type="date" className="input-field text-slate-500" value={newExpense.date} onChange={(e) => setNewExpense({ ...newExpense, date: e.target.value })} />
+                  <input type="date" className="input-field bg-white dark:bg-dark-900 border-[1.5px] border-violet-300/90 dark:border-violet-500/30 hover:border-violet-400 focus:border-violet-500 text-slate-600 dark:text-white" value={newExpense.date} onChange={(e) => setNewExpense({ ...newExpense, date: e.target.value })} />
                 </div>
               </div>
               <div>
                 <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Description</label>
-                <input type="text" className="input-field" value={newExpense.desc} onChange={(e) => setNewExpense({ ...newExpense, desc: e.target.value })} />
+                <input type="text" placeholder="e.g. July Month Rent" className="input-field bg-white dark:bg-dark-900 border-[1.5px] border-violet-300/90 dark:border-violet-500/30 hover:border-violet-400 focus:border-violet-500 placeholder-slate-400" value={newExpense.desc} onChange={(e) => setNewExpense({ ...newExpense, desc: e.target.value })} />
               </div>
-              <button onClick={handleSaveExpense} className="btn-primary w-full mt-2 py-2.5">Save Expense</button>
+              <button onClick={handleSaveExpense} className="group/save btn-primary w-full mt-2 py-2.5 flex items-center justify-center gap-2 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-violet-500/35 active:scale-95 transition-all duration-200">
+                <Save size={18} className="transition-transform duration-200 group-hover/save:scale-110" />
+                <span>{editingExpenseId ? 'Update Expense' : 'Save Expense'}</span>
+              </button>
+            </div>
+              </div>
             </div>
           </div>
         </div>

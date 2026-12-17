@@ -1,6 +1,6 @@
 ﻿import React, { useState, useEffect } from 'react';
 import ViewModal from '../components/ViewModal';
-import { FileCheck, X, Plus, Search, Calendar, Hash, Building2, Briefcase, DollarSign, Percent, Clock, Activity, AlignLeft, Check, Eye, Trash2, ArrowLeft } from 'lucide-react';
+import { FileCheck, X, Plus, Search, Calendar, Hash, Building2, Briefcase, DollarSign, Percent, Clock, Activity, AlignLeft, Check, Eye, Trash2, ArrowLeft , Edit2 , Save } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 export default function ClientInvoices() {
@@ -224,10 +224,10 @@ export default function ClientInvoices() {
                     <td className="py-4 px-6 text-right"><div className="flex items-center justify-end gap-1">
                         <button 
                         onClick={() => handleEdit(record)}
-                        className="p-2 text-slate-400 hover:text-violet-600 hover:bg-violet-50 dark:hover:bg-violet-900/20 rounded-lg transition-colors inline-flex mr-1"
+                        className="p-2 text-violet-600 dark:text-violet-400 hover:bg-violet-100/80 dark:hover:bg-violet-900/30 hover:scale-110 active:scale-95 rounded-lg transition-all duration-200 inline-flex items-center justify-center"
                         title="Edit Invoice"
                       >
-                        <span className="text-sm font-medium">Edit</span>
+                        <Edit2 size={16} />
                       </button>
                       <button 
                         onClick={() => deleteRecord(record.id)}
@@ -246,21 +246,28 @@ export default function ClientInvoices() {
 
       {/* Add Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="bg-white dark:bg-dark-900 rounded-[24px] w-full max-w-3xl shadow-2xl border border-slate-200 dark:border-dark-800 flex flex-col max-h-[90vh]">
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm animate-fade-in">
+          <div className="animate-scale-in w-full max-w-3xl">
+            <div className="group/modal p-[1.5px] rounded-[25.5px] animated-violet-border shadow-2xl shadow-violet-500/20">
+              <div className="modal-animated-bg rounded-[24px] flex flex-col max-h-[90vh] overflow-hidden">
             
-            <div className="flex items-start justify-between p-6 pb-2 shrink-0">
-              <div>
-                <h2 className="text-xl font-bold text-slate-800 dark:text-white">
-                  {editingId ? 'Edit Sales Invoice' : 'Create Sales Invoice'}
-                </h2>
-                <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-                  {editingId ? 'Update the details for this invoice.' : 'Fill in the details to generate a new GST invoice for a client.'}
-                </p>
+            <div className="flex items-start justify-between p-6 pb-3 border-b border-violet-100/80 dark:border-dark-800 shrink-0">
+              <div className="flex items-center gap-3.5">
+                <div className="p-2.5 bg-violet-100 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400 group-hover/modal:bg-violet-600 group-hover/modal:text-white group-hover/modal:scale-110 group-hover/modal:-rotate-6 group-hover/modal:shadow-lg group-hover/modal:shadow-violet-500/30 rounded-xl transition-all duration-300">
+                  <FileText size={22} className="animate-icon-float transition-colors duration-300" />
+                </div>
+                <div>
+                  <h2 className="text-xl font-bold text-slate-800 dark:text-white">
+                    {editingId ? 'Edit Sales Invoice' : 'Create Sales Invoice'}
+                  </h2>
+                  <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+                    {editingId ? 'Update the details for this invoice.' : 'Fill in the details to generate a new GST invoice for a client.'}
+                  </p>
+                </div>
               </div>
               <button 
                 onClick={() => setIsModalOpen(false)}
-                className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors p-1"
+                className="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-500/15 hover:rotate-90 hover:scale-110 active:scale-90 transition-all duration-300"
               >
                 <X size={20} strokeWidth={2} />
               </button>
@@ -280,7 +287,7 @@ export default function ClientInvoices() {
                     value={formData.date}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-4 py-2.5 bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/50 dark:text-white [&::-webkit-calendar-picker-indicator]:dark:invert"
+                    className="w-full px-4 py-2.5 bg-white dark:bg-dark-900 border-[1.5px] border-violet-300/90 dark:border-violet-500/30 hover:border-violet-400 focus:border-violet-500 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/30 transition-colors dark:text-white [&::-webkit-calendar-picker-indicator]:dark:invert"
                   />
                 </div>
                 
@@ -295,7 +302,7 @@ export default function ClientInvoices() {
                     value={formData.invoiceNumber}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-4 py-2.5 bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/50 dark:text-white"
+                    className="w-full px-4 py-2.5 bg-white dark:bg-dark-900 border-[1.5px] border-violet-300/90 dark:border-violet-500/30 hover:border-violet-400 focus:border-violet-500 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/30 transition-colors dark:text-white"
                   />
                 </div>
 
@@ -310,7 +317,7 @@ export default function ClientInvoices() {
                     value={formData.clientName}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-4 py-2.5 bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/50 dark:text-white"
+                    className="w-full px-4 py-2.5 bg-white dark:bg-dark-900 border-[1.5px] border-violet-300/90 dark:border-violet-500/30 hover:border-violet-400 focus:border-violet-500 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/30 transition-colors dark:text-white"
                   />
                 </div>
 
@@ -324,7 +331,7 @@ export default function ClientInvoices() {
                     name="referencePo"
                     value={formData.referencePo}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2.5 bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/50 dark:text-white"
+                    className="w-full px-4 py-2.5 bg-white dark:bg-dark-900 border-[1.5px] border-violet-300/90 dark:border-violet-500/30 hover:border-violet-400 focus:border-violet-500 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/30 transition-colors dark:text-white"
                   />
                 </div>
                 
@@ -341,7 +348,7 @@ export default function ClientInvoices() {
                     required
                     min="0"
                     step="0.01"
-                    className="w-full px-4 py-2.5 bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/50 dark:text-white"
+                    className="w-full px-4 py-2.5 bg-white dark:bg-dark-900 border-[1.5px] border-violet-300/90 dark:border-violet-500/30 hover:border-violet-400 focus:border-violet-500 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/30 transition-colors dark:text-white"
                   />
                 </div>
 
@@ -355,7 +362,7 @@ export default function ClientInvoices() {
                     name="gst"
                     value={formData.gst}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2.5 bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/50 dark:text-white"
+                    className="w-full px-4 py-2.5 bg-white dark:bg-dark-900 border-[1.5px] border-violet-300/90 dark:border-violet-500/30 hover:border-violet-400 focus:border-violet-500 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/30 transition-colors dark:text-white"
                   />
                 </div>
                 
@@ -369,7 +376,7 @@ export default function ClientInvoices() {
                     name="dueDate"
                     value={formData.dueDate}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2.5 bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/50 dark:text-white [&::-webkit-calendar-picker-indicator]:dark:invert"
+                    className="w-full px-4 py-2.5 bg-white dark:bg-dark-900 border-[1.5px] border-violet-300/90 dark:border-violet-500/30 hover:border-violet-400 focus:border-violet-500 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/30 transition-colors dark:text-white [&::-webkit-calendar-picker-indicator]:dark:invert"
                   />
                 </div>
 
@@ -382,7 +389,7 @@ export default function ClientInvoices() {
                     name="status"
                     value={formData.status}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2.5 bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/50 dark:text-white"
+                    className="w-full px-4 py-2.5 bg-white dark:bg-dark-900 border-[1.5px] border-violet-300/90 dark:border-violet-500/30 hover:border-violet-400 focus:border-violet-500 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/30 transition-colors dark:text-white"
                   >
                     <option value="Unpaid">Unpaid</option>
                     <option value="Partially Paid">Partially Paid</option>
@@ -401,31 +408,33 @@ export default function ClientInvoices() {
                     rows={4}
                     value={formData.notes}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2.5 bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/50 dark:text-white resize-none"
+                    className="w-full px-4 py-2.5 bg-white dark:bg-dark-900 border-[1.5px] border-violet-300/90 dark:border-violet-500/30 hover:border-violet-400 focus:border-violet-500 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/30 transition-colors dark:text-white resize-none"
                   ></textarea>
                 </div>
 
               </div>
             </form>
 
-            <div className="p-6 pt-2 shrink-0 flex justify-end gap-3">
+            <div className="p-6 pt-3 border-t border-violet-100/80 dark:border-dark-800 shrink-0 flex justify-end gap-3">
               <button 
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="px-5 py-2.5 rounded-xl font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-700 hover:bg-slate-50 dark:hover:bg-dark-800 transition-colors"
+                className="px-5 py-2.5 rounded-xl font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-dark-900 border border-slate-200 dark:border-dark-700 hover:bg-slate-100 dark:hover:bg-dark-800 hover:border-slate-300 hover:-translate-y-0.5 active:scale-95 transition-all duration-200"
               >
                 Cancel
               </button>
               <button 
                 onClick={handleSubmit}
                 disabled={!formData.clientName || !formData.amount}
-                className="flex items-center gap-2 bg-violet-600 hover:bg-violet-700 disabled:opacity-50 disabled:cursor-not-allowed text-white px-6 py-2.5 rounded-xl font-medium transition-colors shadow-sm shadow-violet-600/20"
+                className="group/save flex items-center gap-2 bg-violet-600 hover:bg-violet-700 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 text-white px-6 py-2.5 rounded-xl font-medium transition-all duration-200 shadow-md shadow-violet-600/25 hover:shadow-lg hover:shadow-violet-600/35 hover:-translate-y-0.5 active:scale-95"
               >
-                <Check size={18} />
+                <Save size={18} className="transition-transform duration-200 group-hover/save:scale-110" />
                 <span>{editingId ? 'Update Invoice' : 'Save Invoice'}</span>
               </button>
             </div>
             
+              </div>
+            </div>
           </div>
         </div>
       )}

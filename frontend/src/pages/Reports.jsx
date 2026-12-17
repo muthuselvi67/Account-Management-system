@@ -290,44 +290,50 @@ export default function Reports() {
     {
       title: 'Financial Summary',
       description: 'Overview of revenue, expenses, and net profit.',
-      icon: <DollarSign size={24} className="text-emerald-500" />,
-      color: 'border-emerald-500',
-      bg: 'bg-emerald-50 dark:bg-emerald-500/10'
+      Icon: DollarSign,
+      borderClass: 'animated-emerald-border hover:shadow-emerald-500/20',
+      iconBox: 'bg-emerald-50 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400 group-hover:bg-emerald-600 group-hover:text-white group-hover:shadow-emerald-500/30',
+      pdfBtn: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 hover:bg-emerald-600 hover:text-white hover:shadow-emerald-500/25',
     },
     {
       title: 'Employee Attendance',
       description: 'Monthly attendance records and employee stats.',
-      icon: <Users size={24} className="text-blue-500" />,
-      color: 'border-blue-500',
-      bg: 'bg-blue-50 dark:bg-blue-500/10'
+      Icon: Users,
+      borderClass: 'animated-blue-border hover:shadow-blue-500/20',
+      iconBox: 'bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400 group-hover:bg-blue-600 group-hover:text-white group-hover:shadow-blue-500/30',
+      pdfBtn: 'bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300 hover:bg-blue-600 hover:text-white hover:shadow-blue-500/25',
     },
     {
       title: 'Payroll & Salaries',
       description: 'Trainer salaries, bonuses, and tax deductions.',
-      icon: <FileText size={24} className="text-purple-500" />,
-      color: 'border-purple-500',
-      bg: 'bg-purple-50 dark:bg-purple-500/10'
+      Icon: FileText,
+      borderClass: 'animated-violet-border hover:shadow-violet-500/20',
+      iconBox: 'bg-violet-50 text-violet-600 dark:bg-violet-500/15 dark:text-violet-400 group-hover:bg-violet-600 group-hover:text-white group-hover:shadow-violet-500/30',
+      pdfBtn: 'bg-violet-50 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300 hover:bg-violet-600 hover:text-white hover:shadow-violet-500/25',
     },
     {
       title: 'Expense Breakdown',
       description: 'Categorized breakdown of all operational costs.',
-      icon: <PieChart size={24} className="text-orange-500" />,
-      color: 'border-orange-500',
-      bg: 'bg-orange-50 dark:bg-orange-500/10'
+      Icon: PieChart,
+      borderClass: 'animated-orange-border hover:shadow-orange-500/20',
+      iconBox: 'bg-orange-50 text-orange-600 dark:bg-orange-500/15 dark:text-orange-400 group-hover:bg-orange-600 group-hover:text-white group-hover:shadow-orange-500/30',
+      pdfBtn: 'bg-orange-50 text-orange-700 dark:bg-orange-500/15 dark:text-orange-300 hover:bg-orange-600 hover:text-white hover:shadow-orange-500/25',
     },
     {
       title: 'Growth Analytics',
       description: 'Month-over-month growth patterns and forecasting.',
-      icon: <TrendingUp size={24} className="text-pink-500" />,
-      color: 'border-pink-500',
-      bg: 'bg-pink-50 dark:bg-pink-500/10'
+      Icon: TrendingUp,
+      borderClass: 'animated-pink-border hover:shadow-pink-500/20',
+      iconBox: 'bg-pink-50 text-pink-600 dark:bg-pink-500/15 dark:text-pink-400 group-hover:bg-pink-600 group-hover:text-white group-hover:shadow-pink-500/30',
+      pdfBtn: 'bg-pink-50 text-pink-700 dark:bg-pink-500/15 dark:text-pink-300 hover:bg-pink-600 hover:text-white hover:shadow-pink-500/25',
     },
     {
       title: 'Annual Tax Report',
       description: 'Yearly GST and income tax report for filing.',
-      icon: <Calendar size={24} className="text-indigo-500" />,
-      color: 'border-indigo-500',
-      bg: 'bg-indigo-50 dark:bg-indigo-500/10'
+      Icon: Calendar,
+      borderClass: 'animated-teal-border hover:shadow-teal-500/20',
+      iconBox: 'bg-teal-50 text-teal-600 dark:bg-teal-500/15 dark:text-teal-400 group-hover:bg-teal-600 group-hover:text-white group-hover:shadow-teal-500/30',
+      pdfBtn: 'bg-teal-50 text-teal-700 dark:bg-teal-500/15 dark:text-teal-300 hover:bg-teal-600 hover:text-white hover:shadow-teal-500/25',
     }
   ];
 
@@ -335,44 +341,98 @@ export default function Reports() {
     setSelectedReportConfig(reportConfigs[title]);
   };
 
+  const handleExportAll = () => {
+    const rows = [['Report', 'Metric', 'Current Period', 'Previous Period', 'Change', 'Change %']];
+    Object.values(reportConfigs).forEach((cfg) => {
+      cfg.table.rows.forEach((r) => {
+        rows.push([
+          `"${cfg.title}"`,
+          `"${r.p}"`,
+          `"${cfg.initialState[r.kc] || ''}"`,
+          `"${cfg.initialState[r.kp] || ''}"`,
+          `"${cfg.initialState[r.kd] || ''}"`,
+          `"${cfg.initialState[r.kdp] || ''}"`,
+        ]);
+      });
+    });
+    const csv = 'data:text/csv;charset=utf-8,' + rows.map((r) => r.join(',')).join('\n');
+    const link = document.createElement('a');
+    link.setAttribute('href', encodeURI(csv));
+    link.setAttribute('download', `Learnlike_All_Reports_${new Date().toISOString().slice(0, 10)}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
   return (
     <div className="space-y-6 pb-8">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 animate-fade-in">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Reports & Analytics</h1>
-          <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">Generate, view, and download detailed business reports.</p>
+      {/* Header Card */}
+      <div className="animate-fade-in-up">
+        <div className="group p-[1.5px] rounded-2xl animated-violet-border shadow-md hover:shadow-xl hover:shadow-violet-500/15 transition-all duration-300">
+          <div className="rounded-[14.5px] bg-white dark:bg-zinc-900 p-5 sm:p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div>
+              <h1 className="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-3">
+                <div className="p-2.5 bg-violet-100 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400 group-hover:bg-violet-600 group-hover:text-white group-hover:scale-110 group-hover:-rotate-6 group-hover:shadow-lg group-hover:shadow-violet-500/30 rounded-xl transition-all duration-300">
+                  <TrendingUp size={24} className="animate-icon-float transition-colors duration-300" />
+                </div>
+                Reports & Analytics
+              </h1>
+              <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">Generate, view, and download detailed business reports.</p>
+            </div>
+            <button
+              onClick={handleExportAll}
+              className="btn-primary group/btn flex items-center gap-2 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-violet-500/30 active:translate-y-0 active:scale-95 transition-all duration-300"
+            >
+              <Download size={18} className="transition-transform duration-300 group-hover/btn:translate-y-0.5" />
+              <span>Export All Reports</span>
+            </button>
+          </div>
         </div>
       </div>
 
+      {/* Animated Report Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-        {reports.map((report, idx) => (
-          <div 
-            key={idx} 
-            className={`glass-card p-6 border-t-4 ${report.color} hover:-translate-y-1 transition-transform duration-300 animate-fade-in`}
-            style={{ animationDelay: `${idx * 100}ms`, opacity: 0, animationFillMode: 'forwards' }}
-          >
-            <div className="flex items-start gap-4">
-              <div className={`w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 ${report.bg}`}>
-                {report.icon}
-              </div>
-              <div className="flex-1">
-                <h3 className="font-bold text-slate-900 dark:text-white text-lg mb-1">{report.title}</h3>
-                <p className="text-sm text-slate-500 dark:text-slate-400 mb-4 h-10">
-                  {report.description}
-                </p>
-                <div className="flex items-center gap-3">
-                  <button onClick={() => handleOpenReport(report.title)} className="flex-1 py-2 text-sm font-semibold rounded-lg bg-slate-100 dark:bg-dark-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-dark-700 transition-colors">
-                    View
-                  </button>
-                  <button onClick={() => handleOpenReport(report.title)} className="flex-1 py-2 text-sm font-semibold rounded-lg bg-primary-50 dark:bg-primary-900/20 text-primary-600 dark:text-primary-400 hover:bg-primary-100 dark:hover:bg-primary-900/40 transition-colors flex items-center justify-center gap-2">
-                    <Download size={16} />
-                    <span>PDF</span>
-                  </button>
+        {reports.map((report, idx) => {
+          const IconComponent = report.Icon;
+          return (
+            <div
+              key={report.title}
+              className="animate-fade-in-up"
+              style={{ animationDelay: `${(idx + 1) * 90}ms` }}
+            >
+              <div className={`group p-[1.5px] rounded-2xl ${report.borderClass} shadow-md hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 h-full`}>
+                <div className="rounded-[14.5px] bg-white dark:bg-zinc-900 p-6 h-full flex flex-col justify-between">
+                  <div className="flex items-start gap-4">
+                    <div className={`w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 transition-all duration-300 group-hover:scale-110 group-hover:-rotate-6 group-hover:shadow-lg ${report.iconBox}`}>
+                      <IconComponent size={24} className="animate-icon-float transition-colors duration-300" />
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="font-bold text-slate-900 dark:text-white text-lg mb-1 group-hover:text-violet-700 dark:group-hover:text-violet-300 transition-colors">{report.title}</h3>
+                      <p className="text-sm text-slate-500 dark:text-slate-400 mb-5 min-h-[2.5rem]">
+                        {report.description}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3 pt-1">
+                    <button
+                      onClick={() => handleOpenReport(report.title)}
+                      className="flex-1 py-2.5 text-sm font-semibold rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:bg-slate-800 hover:text-white dark:hover:bg-slate-700 hover:-translate-y-0.5 active:scale-95 transition-all duration-200"
+                    >
+                      View
+                    </button>
+                    <button
+                      onClick={() => handleOpenReport(report.title)}
+                      className={`flex-1 py-2.5 text-sm font-semibold rounded-xl flex items-center justify-center gap-2 hover:-translate-y-0.5 hover:shadow-md active:scale-95 transition-all duration-200 group/pdf ${report.pdfBtn}`}
+                    >
+                      <Download size={16} className="transition-transform duration-200 group-hover/pdf:translate-y-0.5" />
+                      <span>PDF</span>
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
 
       {/* Unified Report Modal for all reports */}
