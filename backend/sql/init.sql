@@ -65,7 +65,7 @@ CREATE TABLE IF NOT EXISTS running_costs (
 
 -- Insert dummy data for Dashboard
 INSERT INTO users (name, email, password, role) VALUES 
-('Admin User', 'admin@learnlike.in', 'hashed_password', 'admin');
+('Admin User', 'admin@learnlike.in', '12345678', 'admin');
 
 INSERT INTO transactions (title, amount, type, category, status, transaction_date) VALUES 
 ('Course Fee - Rahul Sharma', 15000.00, 'income', 'Course Fee', 'completed', '2026-07-20'),
