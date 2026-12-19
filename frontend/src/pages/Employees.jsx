@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import ViewModal from '../components/ViewModal';
-import { Search, Plus, MoreVertical, Edit2, Trash2, FileText, Download, UserX, Eye, UserCheck, User, Mail, Building, Briefcase, Shield, Calendar, DollarSign, Phone, Check, X , Save } from 'lucide-react';
+import { Search, Plus, MoreVertical, Edit2, Trash2, FileText, Download, UserX, Eye, UserCheck, User, UserPlus, Mail, Building, Briefcase, Shield, Calendar, DollarSign, Phone, Check, X , Save } from 'lucide-react';
 
 export default function Employees() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -393,20 +393,26 @@ Status       : ${emp.status}
       {/* Add/Edit Employee Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4 animate-fade-in">
-          <div className="bg-white dark:bg-zinc-950 rounded-2xl shadow-2xl w-full max-w-3xl overflow-hidden flex flex-col max-h-[90vh] animate-scale-in border border-violet-200/60 dark:border-violet-500/20">
-            <div className="px-8 py-6 border-b border-slate-100 dark:border-dark-800 flex justify-between items-start bg-white dark:bg-zinc-950">
-              <div>
-                <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-                  {editingEmployeeId ? 'Edit Employee Profile' : 'Add New Employee'}
-                </h2>
-                <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-                  {editingEmployeeId ? 'Update the details and roles for this employee.' : 'Fill in the details to register a new employee.'}
-                </p>
+          <div className="w-full max-w-3xl p-[1.5px] rounded-2xl animated-violet-border shadow-2xl animate-scale-in">
+            <div className="modal-animated-bg rounded-[14.5px] overflow-hidden flex flex-col max-h-[90vh]">
+              <div className="px-8 py-6 border-b border-violet-200/60 dark:border-violet-500/20 flex justify-between items-center">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-violet-600 to-indigo-600 text-white shadow-lg shadow-violet-500/30 flex items-center justify-center shrink-0 animate-icon-float">
+                    <UserPlus size={20} />
+                  </div>
+                  <div>
+                    <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+                      {editingEmployeeId ? 'Edit Employee Profile' : 'Add New Employee'}
+                    </h2>
+                    <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+                      {editingEmployeeId ? 'Update the details and roles for this employee.' : 'Fill in the details to register a new employee.'}
+                    </p>
+                  </div>
+                </div>
+                <button onClick={() => { setIsModalOpen(false); setEditingEmployeeId(null); }} className="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-500/15 hover:rotate-90 hover:scale-110 active:scale-90 transition-all duration-300">
+                  <X size={20} />
+                </button>
               </div>
-              <button onClick={() => { setIsModalOpen(false); setEditingEmployeeId(null); }} className="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-500/15 hover:rotate-90 hover:scale-110 active:scale-90 transition-all duration-300">
-                <X size={20} />
-              </button>
-            </div>
             
             <div className="px-8 py-6 space-y-6 overflow-y-auto custom-scrollbar bg-white dark:bg-zinc-950">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
@@ -439,18 +445,13 @@ Status       : ${emp.status}
                     <Building size={16} className="text-violet-500" />
                     Department
                   </label>
-                  <div className="relative">
-                    <select className={`w-full bg-white dark:bg-zinc-900 border border-slate-200 dark:border-dark-700 rounded-lg px-4 py-2.5 text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all appearance-none cursor-pointer ${!newEmployee.department ? 'text-slate-400 dark:text-slate-500' : ''}`} value={newEmployee.department} onChange={(e) => setNewEmployee({ ...newEmployee, department: e.target.value })}>
-                      <option value="" disabled>Select Department</option>
-                      <option value="Administration">Administration</option>
-                      <option value="HR">HR</option>
-                      <option value="Training">Training</option>
-                      <option value="Development">Development</option>
-                    </select>
-                    <div className="absolute inset-y-0 right-4 flex items-center pointer-events-none text-slate-400">
-                      <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                    </div>
-                  </div>
+                  <input
+                    type="text"
+                    placeholder="e.g. Training, HR, Development"
+                    className="w-full bg-white dark:bg-zinc-900 border border-slate-200 dark:border-dark-700 rounded-lg px-4 py-2.5 text-sm font-medium text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all"
+                    value={newEmployee.department}
+                    onChange={(e) => setNewEmployee({ ...newEmployee, department: e.target.value })}
+                  />
                 </div>
               </div>
               
@@ -499,6 +500,7 @@ Status       : ${emp.status}
                 <Save size={18} className="transition-transform duration-200 group-hover/save:scale-110" />
                 {editingEmployeeId ? 'Save Changes' : 'Save Changes'}
               </button>
+            </div>
             </div>
           </div>
         </div>

@@ -3,15 +3,35 @@ import ViewModal from '../components/ViewModal';
 import { createPortal } from 'react-dom';
 import { ClipboardCheck, X, CheckCircle, Clock, Eye, Trash2, Edit2, Save } from 'lucide-react';
 
+const CLAIMS_API_URL = 'http://localhost/account-management-system/backend/api/claims/index.php';
+const CLAIMS_STORAGE_KEY = 'mockClaims';
+
+const loadLocalClaims = () => {
+  try {
+    const saved = localStorage.getItem(CLAIMS_STORAGE_KEY);
+    if (!saved) return [];
+    const parsed = JSON.parse(saved);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+};
+
+const saveLocalClaims = (list) => {
+  try {
+    localStorage.setItem(CLAIMS_STORAGE_KEY, JSON.stringify(list));
+  } catch {
+    // ignore storage errors
+  }
+};
+
 export default function ClaimsPlaceholder() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [viewingRecord, setViewingRecord] = useState(null);
   const [editingId, setEditingId] = useState(null);
+  const [editingDbId, setEditingDbId] = useState(null);
   const [deleteConfirmId, setDeleteConfirmId] = useState(null);
-  const [claims, setClaims] = useState(() => {
-    const saved = localStorage.getItem('mockClaims');
-    return saved ? JSON.parse(saved) : [];
-  });
+  const [claims, setClaims] = useState(loadLocalClaims);
 
   const [newClaim, setNewClaim] = useState({
     id: '',
@@ -23,28 +43,93 @@ export default function ClaimsPlaceholder() {
   });
 
   useEffect(() => {
-    localStorage.setItem('mockClaims', JSON.stringify(claims));
+    let ignore = false;
+    const fetchClaims = async () => {
+      try {
+        const res = await fetch(CLAIMS_API_URL);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!ignore && Array.isArray(data)) {
+          setClaims(data);
+          saveLocalClaims(data);
+        }
+      } catch {
+        // Fallback to localStorage when PHP backend is unavailable
+      }
+    };
+    fetchClaims();
+    return () => { ignore = true; };
+  }, []);
+
+  useEffect(() => {
+    saveLocalClaims(claims);
   }, [claims]);
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
+    const submittedAt =
+      newClaim.submittedAt ||
+      new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    const claimId = newClaim.id?.trim() || `CLM-${Math.floor(1000 + Math.random() * 9000)}`;
+    const payload = {
+      ...newClaim,
+      id: claimId,
+      submittedAt,
+    };
+
     if (editingId) {
-      setClaims(claims.map(c => c.id === editingId ? { ...newClaim } : c));
+      let updatedClaim = { ...payload, db_id: editingDbId };
+      try {
+        const query = editingDbId ? `?db_id=${editingDbId}` : '';
+        const res = await fetch(`${CLAIMS_API_URL}${query}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(updatedClaim),
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.claim) updatedClaim = data.claim;
+        }
+      } catch {
+        // offline fallback
+      }
+      setClaims((prev) => {
+        const next = prev.map((c) =>
+          (editingDbId ? c.db_id === editingDbId : c.id === editingId) ? updatedClaim : c
+        );
+        saveLocalClaims(next);
+        return next;
+      });
     } else {
-      const claim = {
-        ...newClaim,
-        id: newClaim.id || `CLM-${Math.floor(1000 + Math.random() * 9000)}`,
-        submittedAt: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
-      };
-      setClaims([claim, ...claims]);
+      let createdClaim = payload;
+      try {
+        const res = await fetch(CLAIMS_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.claim) createdClaim = data.claim;
+        }
+      } catch {
+        // offline fallback
+      }
+      setClaims((prev) => {
+        const next = [createdClaim, ...prev];
+        saveLocalClaims(next);
+        return next;
+      });
     }
     setIsModalOpen(false);
     setEditingId(null);
+    setEditingDbId(null);
     setNewClaim({ id: '', type: '', amount: '', date: '', description: '', status: 'Pending' });
   };
 
   const handleEdit = (claim) => {
     setNewClaim(claim);
     setEditingId(claim.id);
+    setEditingDbId(claim.db_id || null);
     setIsModalOpen(true);
   };
 
@@ -52,9 +137,22 @@ export default function ClaimsPlaceholder() {
     setDeleteConfirmId(id);
   };
 
-  const confirmDelete = () => {
+  const confirmDelete = async () => {
     if (deleteConfirmId) {
-      setClaims(claims.filter(c => c.id !== deleteConfirmId));
+      const target = claims.find((c) => c.id === deleteConfirmId);
+      try {
+        const query = target?.db_id
+          ? `?db_id=${target.db_id}`
+          : `?id=${encodeURIComponent(deleteConfirmId)}`;
+        await fetch(`${CLAIMS_API_URL}${query}`, { method: 'DELETE' });
+      } catch {
+        // offline fallback
+      }
+      setClaims((prev) => {
+        const next = prev.filter((c) => c.id !== deleteConfirmId);
+        saveLocalClaims(next);
+        return next;
+      });
       setDeleteConfirmId(null);
     }
   };
@@ -148,19 +246,25 @@ export default function ClaimsPlaceholder() {
   const deleteModal = (
     <>
       <div
+        className="animate-fade-in"
         style={{ position: 'fixed', inset: 0, zIndex: 9998, backgroundColor: 'rgba(15,15,30,0.65)', backdropFilter: 'blur(4px)' }}
         onClick={() => setDeleteConfirmId(null)}
       />
       <div style={{ position: 'fixed', top: '50%', left: '50%', transform: 'translate(-50%,-50%)', zIndex: 9999, width: 'min(24rem, calc(100vw - 2rem))' }}>
-        <div className="bg-white dark:bg-dark-900 rounded-2xl shadow-2xl w-full p-6 text-center animate-scale-in">
-          <div className="w-16 h-16 bg-violet-100 dark:bg-violet-900/30 rounded-full flex items-center justify-center mx-auto mb-4 text-violet-600 dark:text-violet-400">
-            <Trash2 size={32} />
-          </div>
-          <h3 className="text-xl font-bold text-slate-800 dark:text-white mb-2">Delete Claim?</h3>
-          <p className="text-slate-500 dark:text-slate-400 mb-6">Are you sure you want to delete this claim? This action cannot be undone.</p>
-          <div className="flex gap-3">
-            <button onClick={() => setDeleteConfirmId(null)} className="flex-1 btn-secondary py-2.5">Cancel</button>
-            <button onClick={confirmDelete} className="flex-1 btn-primary bg-violet-600 hover:bg-violet-700 py-2.5 border-0">Yes, Delete</button>
+        <div className="p-[1.5px] rounded-2xl animated-violet-border shadow-2xl animate-scale-in">
+          <div className="modal-animated-bg rounded-[14.5px] w-full p-6 text-center">
+            <div className="w-16 h-16 bg-gradient-to-br from-violet-100 to-indigo-100 dark:from-violet-900/40 dark:to-indigo-900/40 rounded-2xl flex items-center justify-center mx-auto mb-4 text-violet-600 dark:text-violet-400 shadow-lg shadow-violet-500/20 animate-icon-float">
+              <Trash2 size={30} />
+            </div>
+            <h3 className="text-xl font-bold text-slate-800 dark:text-white mb-2">Delete Claim?</h3>
+            <p className="text-slate-500 dark:text-slate-400 mb-6 text-sm">Are you sure you want to delete this claim? This action cannot be undone.</p>
+            <div className="flex gap-3">
+              <button onClick={() => setDeleteConfirmId(null)} className="flex-1 btn-secondary py-2.5 rounded-xl hover:-translate-y-0.5 active:scale-95 transition-all duration-200">Cancel</button>
+              <button onClick={confirmDelete} className="group/del flex-1 btn-primary bg-violet-600 hover:bg-violet-700 py-2.5 rounded-xl border-0 shadow-lg shadow-violet-500/25 hover:-translate-y-0.5 active:scale-95 transition-all duration-200 flex items-center justify-center gap-2">
+                <Trash2 size={16} className="group-hover/del:scale-110 transition-transform" />
+                Yes, Delete
+              </button>
+            </div>
           </div>
         </div>
       </div>

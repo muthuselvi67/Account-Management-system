@@ -94,7 +94,7 @@ const companySubRoutes = [
   '/vendor-tds',
 ];
 
-export default function Sidebar({ isOpen, toggleSidebar, openSettings, isSettingsOpen }) {
+export default function Sidebar({ isOpen, toggleSidebar }) {
   const location = useLocation();
   const handleNavClick = () => {
     // Close sidebar on mobile (when it's open as an overlay)
@@ -160,7 +160,7 @@ export default function Sidebar({ isOpen, toggleSidebar, openSettings, isSetting
                 to={item.path}
                 onClick={handleNavClick}
                 className={({ isActive }) =>
-                  `group flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 whitespace-nowrap overflow-hidden ${!isOpen ? 'sm:px-0 sm:justify-center' : 'hover:translate-x-1'} ${(isActive || isSubRouteActive) && !isSettingsOpen
+                  `group flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 whitespace-nowrap overflow-hidden ${!isOpen ? 'sm:px-0 sm:justify-center' : 'hover:translate-x-1'} ${(isActive || isSubRouteActive)
                     ? 'bg-violet-600 text-white font-medium shadow-md shadow-violet-500/25'
                     : 'text-slate-700 dark:text-slate-300 hover:bg-violet-100/70 dark:hover:bg-violet-500/15 hover:text-violet-700 dark:hover:text-violet-300'
                   }`
@@ -185,26 +185,12 @@ export default function Sidebar({ isOpen, toggleSidebar, openSettings, isSetting
           </div>
 
           {financialItems.map((item) => (
-            item.name === 'Settings' ? (
-              <button
-                key={item.name}
-                onClick={openSettings}
-                className={`group w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 overflow-hidden ${!isOpen ? 'sm:px-0 sm:justify-center' : 'hover:translate-x-1'} ${isSettingsOpen
-                    ? 'bg-violet-600 text-white font-medium shadow-md shadow-violet-500/25'
-                    : 'text-slate-700 dark:text-slate-300 hover:bg-violet-100/70 dark:hover:bg-violet-500/15 hover:text-violet-700 dark:hover:text-violet-300'
-                  }`}
-                title={!isOpen ? item.name : ''}
-              >
-                <item.icon size={20} className="shrink-0" />
-                <span className={`truncate transition-opacity duration-300 ${!isOpen ? 'sm:opacity-0 sm:hidden' : 'opacity-100'}`}>{item.name}</span>
-              </button>
-            ) : (
               <NavLink
                 key={item.name}
                 to={item.path}
                 onClick={handleNavClick}
                 className={({ isActive }) =>
-                  `group flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 overflow-hidden ${!isOpen ? 'sm:px-0 sm:justify-center' : 'hover:translate-x-1'} ${isActive && !isSettingsOpen
+                  `group flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 overflow-hidden ${!isOpen ? 'sm:px-0 sm:justify-center' : 'hover:translate-x-1'} ${isActive
                     ? 'bg-violet-600 text-white font-medium shadow-md shadow-violet-500/25'
                     : 'text-slate-700 dark:text-slate-300 hover:bg-violet-100/70 dark:hover:bg-violet-500/15 hover:text-violet-700 dark:hover:text-violet-300'
                   }`
@@ -214,7 +200,6 @@ export default function Sidebar({ isOpen, toggleSidebar, openSettings, isSetting
                 <item.icon size={20} className="shrink-0" />
                 <span className={`truncate transition-opacity duration-300 ${!isOpen ? 'sm:opacity-0 sm:hidden' : 'opacity-100'}`}>{item.name}</span>
               </NavLink>
-            )
           ))}
 
 

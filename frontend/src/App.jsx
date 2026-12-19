@@ -10,6 +10,7 @@ import Salaries from './pages/Salaries';
 import ClientData from './pages/ClientData';
 import Reports from './pages/Reports';
 import Users from './pages/Users';
+import Settings from './pages/Settings';
 import Calendar from './pages/Calendar';
 import ClaimsPlaceholder from './pages/ClaimsPlaceholder';
 import OperationalExpenses from './pages/OperationalExpenses';
@@ -71,6 +72,7 @@ function App() {
           <Route path="client-data" element={<ClientData />} />
           <Route path="reports" element={<Reports />} />
           <Route path="users" element={<Users />} />
+          <Route path="settings" element={<Settings />} />
           <Route path="calendar" element={<Calendar />} />
 
           {/* Claims Route */}

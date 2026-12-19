@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import ViewModal from '../components/ViewModal';
 import { createPortal } from 'react-dom';
-import { TrendingDown, X, AlertCircle, Eye, Trash2, Edit2 } from 'lucide-react';
+import { TrendingDown, X, AlertCircle, Eye, Trash2, Edit2, Save } from 'lucide-react';
 
 export default function RunningCosts() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -63,13 +63,20 @@ export default function RunningCosts() {
         style={{ position: 'fixed', inset: 0, zIndex: 9998, backgroundColor: 'rgba(15,15,30,0.65)', backdropFilter: 'blur(4px)' }}
         onClick={() => { setIsModalOpen(false); setFormError(''); }}
       />
-      <div style={{ position: 'fixed', top: '50%', left: '50%', transform: 'translate(-50%,-50%)', zIndex: 9999, width: 'min(28rem, calc(100vw - 2rem))' }}>
-        <div className="bg-white dark:bg-dark-900 rounded-2xl shadow-2xl w-full overflow-hidden">
-          <div className="p-5 border-b border-slate-100 dark:border-dark-800 flex justify-between items-center">
-            <h2 className="text-lg font-bold text-slate-800 dark:text-white">{editingId ? 'Edit Running Cost' : 'Add Running Cost'}</h2>
-            <button onClick={() => { setIsModalOpen(false); setFormError(''); setEditingId(null); }} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"><X size={20} /></button>
+      <div style={{ position: 'fixed', top: '50%', left: '50%', transform: 'translate(-50%,-50%)', zIndex: 9999, width: 'min(30rem, calc(100vw - 2rem))' }}>
+        <div className="animate-scale-in">
+          <div className="group/modal p-[1.5px] rounded-[25.5px] animated-violet-border shadow-2xl shadow-violet-500/20">
+            <div className="modal-animated-bg rounded-[24px] w-full overflow-hidden max-h-[90vh] flex flex-col">
+          <div className="p-5 border-b border-violet-100/80 dark:border-dark-800 flex justify-between items-center shrink-0">
+            <div className="flex items-center gap-3">
+              <div className="p-2 bg-violet-100 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400 group-hover/modal:bg-violet-600 group-hover/modal:text-white group-hover/modal:scale-110 group-hover/modal:-rotate-6 group-hover/modal:shadow-lg group-hover/modal:shadow-violet-500/30 rounded-xl transition-all duration-300">
+                <TrendingDown size={20} className="animate-icon-float transition-colors duration-300" />
+              </div>
+              <h2 className="text-lg font-bold text-slate-800 dark:text-white">{editingId ? 'Edit Running Cost' : 'Add Running Cost'}</h2>
+            </div>
+            <button onClick={() => { setIsModalOpen(false); setFormError(''); setEditingId(null); }} className="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-500/15 hover:rotate-90 hover:scale-110 active:scale-90 transition-all duration-300"><X size={20} /></button>
           </div>
-          <div className="p-6 space-y-4 overflow-y-auto">
+          <div className="p-6 space-y-4 overflow-y-auto custom-scrollbar">
             {formError && (
               <div className="bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400 p-3 rounded-lg flex items-center justify-center gap-2 text-sm font-medium animate-fade-in border border-red-100 dark:border-red-500/20">
                 <AlertCircle size={16} />
@@ -78,13 +85,14 @@ export default function RunningCosts() {
             )}
             <div>
               <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Running Cost ID</label>
-              <input type="text" className="input-field" value={newCost.id} onChange={(e) => setNewCost({ ...newCost, id: e.target.value })} />
+              <input type="text" placeholder="e.g. RNC-001" className="input-field bg-white dark:bg-dark-900 border-[1.5px] border-violet-300/90 dark:border-violet-500/30 hover:border-violet-400 focus:border-violet-500 placeholder-slate-400" value={newCost.id} onChange={(e) => setNewCost({ ...newCost, id: e.target.value })} />
             </div>
             <div>
               <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Category</label>
               <input 
                 type="text" 
-                className="input-field" 
+                placeholder="e.g. Cloud Hosting, Software License..."
+                className="input-field bg-white dark:bg-dark-900 border-[1.5px] border-violet-300/90 dark:border-violet-500/30 hover:border-violet-400 focus:border-violet-500 placeholder-slate-400" 
                 value={newCost.category} 
                 onChange={(e) => setNewCost({ ...newCost, category: e.target.value })} 
               />
@@ -92,13 +100,14 @@ export default function RunningCosts() {
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Amount (₹)</label>
-                <input type="number" className="input-field" value={newCost.amount} onChange={(e) => setNewCost({ ...newCost, amount: e.target.value })} />
+                <input type="number" placeholder="e.g. 5000" className="input-field bg-white dark:bg-dark-900 border-[1.5px] border-violet-300/90 dark:border-violet-500/30 hover:border-violet-400 focus:border-violet-500 placeholder-slate-400" value={newCost.amount} onChange={(e) => setNewCost({ ...newCost, amount: e.target.value })} />
               </div>
               <div>
                 <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Frequency</label>
                 <input 
                   type="text" 
-                  className="input-field" 
+                  placeholder="e.g. Monthly, Quarterly, Yearly"
+                  className="input-field bg-white dark:bg-dark-900 border-[1.5px] border-violet-300/90 dark:border-violet-500/30 hover:border-violet-400 focus:border-violet-500 placeholder-slate-400" 
                   value={newCost.frequency} 
                   onChange={(e) => setNewCost({ ...newCost, frequency: e.target.value })} 
                 />
@@ -106,13 +115,18 @@ export default function RunningCosts() {
             </div>
             <div>
               <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Date</label>
-              <input type="date" className="input-field text-slate-500" value={newCost.date} onChange={(e) => setNewCost({ ...newCost, date: e.target.value })} />
+              <input type="date" className="input-field bg-white dark:bg-dark-900 border-[1.5px] border-violet-300/90 dark:border-violet-500/30 hover:border-violet-400 focus:border-violet-500 text-slate-600 dark:text-white" value={newCost.date} onChange={(e) => setNewCost({ ...newCost, date: e.target.value })} />
             </div>
             <div>
               <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Description</label>
-              <textarea className="input-field resize-none h-20" value={newCost.description} onChange={(e) => setNewCost({ ...newCost, description: e.target.value })}></textarea>
+              <textarea placeholder="Enter recurring cost details, vendor, or remarks..." className="input-field bg-white dark:bg-dark-900 border-[1.5px] border-violet-300/90 dark:border-violet-500/30 hover:border-violet-400 focus:border-violet-500 placeholder-slate-400 resize-none h-20" value={newCost.description} onChange={(e) => setNewCost({ ...newCost, description: e.target.value })}></textarea>
             </div>
-            <button onClick={handleSubmit} className="btn-primary w-full mt-2 py-2.5">Save Cost</button>
+            <button onClick={handleSubmit} className="group/save btn-primary w-full mt-2 py-2.5 flex items-center justify-center gap-2 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-violet-500/35 active:scale-95 transition-all duration-200">
+              <Save size={18} className="transition-transform duration-200 group-hover/save:scale-110" />
+              <span>{editingId ? 'Update Cost' : 'Save Cost'}</span>
+            </button>
+          </div>
+            </div>
           </div>
         </div>
       </div>

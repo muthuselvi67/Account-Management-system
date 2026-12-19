@@ -25,9 +25,10 @@ function EC({ value, onChange, align = 'left', bold = false, size = '0.92rem', c
     <span
       onClick={() => setEditing(true)}
       title="Click to edit"
+      className="hover:bg-violet-50 rounded transition-colors"
       style={{
         ...base, display: 'inline-block', minWidth: 20,
-        cursor: 'text', textDecoration: 'underline dashed #c4b5fd', textUnderlineOffset: '3px'
+        cursor: 'text',
       }}
     >
       {value || <span style={{ color: '#c4b5fd', fontSize: '0.75em' }}>—</span>}

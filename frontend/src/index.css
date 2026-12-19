@@ -173,23 +173,13 @@
 }
 
 .modal-animated-bg {
-  background-color: #faf7ff;
-  background-image:
-    radial-gradient(circle at 15% 20%, rgba(167, 139, 250, 0.24) 0%, transparent 45%),
-    radial-gradient(circle at 85% 80%, rgba(192, 132, 252, 0.22) 0%, transparent 45%),
-    linear-gradient(-45deg, #ffffff, #f3e8ff, #e9d5ff, #ede9fe, #ffffff);
-  background-size: 200% 200%, 200% 200%, 350% 350%;
-  animation: modalBgDrift 6s ease-in-out infinite;
+  background-color: #ffffff;
+  background-image: none;
 }
 
 .dark .modal-animated-bg {
-  background-color: #111625;
-  background-image:
-    radial-gradient(circle at 15% 20%, rgba(139, 92, 246, 0.18) 0%, transparent 45%),
-    radial-gradient(circle at 85% 80%, rgba(168, 85, 247, 0.15) 0%, transparent 45%),
-    linear-gradient(-45deg, #111625, #171b30, #211b40, #14192b, #111625);
-  background-size: 200% 200%, 200% 200%, 350% 350%;
-  animation: modalBgDrift 8s ease-in-out infinite;
+  background-color: #131826;
+  background-image: none;
 }
 
 @keyframes floatOrb1 {

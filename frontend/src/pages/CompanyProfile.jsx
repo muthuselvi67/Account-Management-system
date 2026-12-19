@@ -57,9 +57,6 @@ export default function CompanyProfile() {
               </h1>
               <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">Manage official company details used across the system.</p>
             </div>
-            <button onClick={handleSave} className="btn-primary flex items-center gap-2 group/save active:scale-95 shadow-violet-500/25 shrink-0">
-              <Save size={16} className="transition-transform duration-200 group-hover/save:scale-110" /> Save Changes
-            </button>
           </div>
         </div>
       </div>
@@ -160,6 +157,17 @@ export default function CompanyProfile() {
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Bottom Save Action */}
+      <div className="flex justify-end pt-2 animate-fade-in-up anim-delay-200">
+        <button
+          onClick={handleSave}
+          className="btn-primary px-8 py-3 rounded-xl text-base font-semibold flex items-center gap-2.5 group/save hover:-translate-y-0.5 hover:shadow-xl hover:shadow-violet-500/35 active:translate-y-0 active:scale-95 transition-all duration-300 shadow-lg shadow-violet-500/25"
+        >
+          <Save size={18} className="transition-transform duration-200 group-hover/save:scale-110" />
+          <span>Save Changes</span>
+        </button>
       </div>
       {viewingRecord && <ViewModal record={viewingRecord} onClose={() => setViewingRecord(null)} />}
 </div>

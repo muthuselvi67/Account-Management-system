@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import ViewModal from '../components/ViewModal';
-import { Search, Plus, Wallet, UserCircle, X, CheckCircle2, Download, AlertCircle, Trash2 } from 'lucide-react';
+import { Search, Plus, Wallet, UserCircle, X, CheckCircle2, Download, AlertCircle, Trash2, Save } from 'lucide-react';
 import { jsPDF } from 'jspdf';
 import { LOGO_BASE64 } from '../utils/logoBase64';
 import PaySlipModal from '../components/PaySlipModal';
@@ -336,26 +336,32 @@ export default function Salaries() {
   return (
     <>
       <div className="space-y-6 pb-8">
+        {/* Header Card */}
         <div className="animate-fade-in-up">
           <div className="group p-[1.5px] rounded-2xl animated-violet-border shadow-md hover:shadow-xl hover:shadow-violet-500/15 transition-all duration-300">
-            <div className="rounded-[14.5px] bg-white dark:bg-zinc-900 p-5 sm:p-6 space-y-5">
-              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                <div>
-                  <h1 className="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-3">
-                    <div className="p-2.5 bg-violet-100 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400 group-hover:bg-violet-600 group-hover:text-white group-hover:scale-110 group-hover:-rotate-6 group-hover:shadow-lg group-hover:shadow-violet-500/30 rounded-xl transition-all duration-300">
-                      <Wallet size={24} className="animate-icon-float transition-colors duration-300" />
-                    </div>
-                    Trainer Salaries
-                  </h1>
-                  <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">Manage monthly payroll, bonuses, and deductions.</p>
-                </div>
-                <button onClick={() => setIsModalOpen(true)} className="btn-primary group/btn flex items-center gap-2 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-violet-500/30 active:translate-y-0 active:scale-95 transition-all duration-300">
-                  <Plus size={18} className="transition-transform duration-300 group-hover/btn:rotate-90" />
-                  <span>Process Salary</span>
-                </button>
+            <div className="rounded-[14.5px] bg-white dark:bg-zinc-900 p-5 sm:p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+              <div>
+                <h1 className="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-3">
+                  <div className="p-2.5 bg-violet-100 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400 group-hover:bg-violet-600 group-hover:text-white group-hover:scale-110 group-hover:-rotate-6 group-hover:shadow-lg group-hover:shadow-violet-500/30 rounded-xl transition-all duration-300">
+                    <Wallet size={24} className="animate-icon-float transition-colors duration-300" />
+                  </div>
+                  Trainer Salaries
+                </h1>
+                <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">Manage monthly payroll, bonuses, and deductions.</p>
               </div>
+              <button onClick={() => setIsModalOpen(true)} className="btn-primary group/btn flex items-center gap-2 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-violet-500/30 active:translate-y-0 active:scale-95 transition-all duration-300">
+                <Plus size={18} className="transition-transform duration-300 group-hover/btn:rotate-90" />
+                <span>Process Salary</span>
+              </button>
+            </div>
+          </div>
+        </div>
 
-              <div className="pt-4 border-t border-violet-100/80 dark:border-dark-800">
+        {/* Unified Search + Salary Cards Container */}
+        <div className="animate-fade-in-up anim-delay-100">
+          <div className="p-[1.5px] rounded-2xl animated-violet-border shadow-md hover:shadow-xl hover:shadow-violet-500/15 transition-all duration-300">
+            <div className="rounded-[14.5px] bg-white dark:bg-zinc-900 overflow-hidden">
+              <div className="p-4 sm:p-5 border-b border-violet-100/80 dark:border-dark-800">
                 <div className="relative w-full">
                   <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-violet-400">
                     <Search size={18} />
@@ -369,90 +375,105 @@ export default function Salaries() {
                   />
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredSalaries.map((salary, idx) => (
-            <div
-              key={salary.id || idx}
-              className="animate-fade-in-up"
-              style={{ animationDelay: `${(idx + 1) * 100}ms` }}
-            >
-              <div className={`group p-[1.5px] rounded-2xl ${salary.status === 'Paid' ? 'animated-emerald-border hover:shadow-emerald-500/15' : 'animated-amber-border hover:shadow-amber-500/15'} shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 h-full`}>
-                <div className="rounded-[14.5px] bg-white dark:bg-zinc-900 p-6 h-full flex flex-col">
-                  <div className="flex justify-between items-start mb-4">
-                    <div className="flex items-center gap-3">
-                      <div className="w-12 h-12 bg-violet-100 text-violet-700 dark:bg-violet-500/20 dark:text-violet-400 group-hover:bg-violet-600 group-hover:text-white group-hover:scale-110 rounded-full flex items-center justify-center font-bold text-lg transition-all duration-300">
-                        {salary.trainer.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase()}
-                      </div>
-                      <div>
-                        <h3 className="font-bold text-slate-900 dark:text-white">{salary.trainer}</h3>
-                        <p className="text-xs text-slate-500">{salary.month}</p>
-                      </div>
-                    </div>
-                    <span className={`px-3 py-1 rounded-full text-xs font-semibold ${salary.status === 'Paid'
-                        ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400'
-                        : 'bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-400'
-                      }`}>
-                      {salary.status}
-                    </span>
+              <div className="p-5 sm:p-6">
+                {filteredSalaries.length === 0 ? (
+                  <div className="py-10 text-center text-slate-500 dark:text-slate-400">
+                    No salary records found matching your search.
                   </div>
+                ) : (
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {filteredSalaries.map((salary, idx) => (
+                      <div
+                        key={salary.id || idx}
+                        className="animate-fade-in-up"
+                        style={{ animationDelay: `${(idx + 1) * 100}ms` }}
+                      >
+                        <div className={`group p-[1.5px] rounded-2xl ${salary.status === 'Paid' ? 'animated-emerald-border hover:shadow-emerald-500/15' : 'animated-amber-border hover:shadow-amber-500/15'} shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 h-full`}>
+                          <div className="rounded-[14.5px] bg-white dark:bg-zinc-900 p-6 h-full flex flex-col">
+                            <div className="flex justify-between items-start mb-4">
+                              <div className="flex items-center gap-3">
+                                <div className="w-12 h-12 bg-violet-100 text-violet-700 dark:bg-violet-500/20 dark:text-violet-400 group-hover:bg-violet-600 group-hover:text-white group-hover:scale-110 rounded-full flex items-center justify-center font-bold text-lg transition-all duration-300">
+                                  {salary.trainer.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase()}
+                                </div>
+                                <div>
+                                  <h3 className="font-bold text-slate-900 dark:text-white">{salary.trainer}</h3>
+                                  <p className="text-xs text-slate-500">{salary.month}</p>
+                                </div>
+                              </div>
+                              <span className={`px-3 py-1 rounded-full text-xs font-semibold ${salary.status === 'Paid'
+                                  ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400'
+                                  : 'bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-400'
+                                }`}>
+                                {salary.status}
+                              </span>
+                            </div>
 
-                  <div className="space-y-2 mb-4 bg-violet-50/50 dark:bg-dark-800/80 border border-violet-100/70 dark:border-dark-700 p-4 rounded-xl flex-1">
-                    <div className="flex justify-between text-sm">
-                      <span className="text-slate-500">Base Salary</span>
-                      <span className="font-medium text-slate-900 dark:text-white">{salary.base}</span>
-                    </div>
-                    <div className="flex justify-between text-sm">
-                      <span className="text-slate-500">Bonus</span>
-                      <span className="font-medium text-emerald-600 dark:text-emerald-400">+{salary.bonus}</span>
-                    </div>
-                    <div className="flex justify-between text-sm">
-                      <span className="text-slate-500">Deductions</span>
-                      <span className="font-medium text-red-500">-{salary.ded}</span>
-                    </div>
-                    <div className="pt-2 mt-2 border-t border-violet-200/70 dark:border-dark-700 flex justify-between text-base font-bold">
-                      <span className="text-slate-900 dark:text-white">Net Pay</span>
-                      <span className="text-violet-600 dark:text-violet-400">{salary.net}</span>
-                    </div>
+                            <div className="space-y-2 mb-4 bg-violet-50/50 dark:bg-dark-800/80 border border-violet-100/70 dark:border-dark-700 p-4 rounded-xl flex-1">
+                              <div className="flex justify-between text-sm">
+                                <span className="text-slate-500">Base Salary</span>
+                                <span className="font-medium text-slate-900 dark:text-white">{salary.base}</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-slate-500">Bonus</span>
+                                <span className="font-medium text-emerald-600 dark:text-emerald-400">+{salary.bonus}</span>
+                              </div>
+                              <div className="flex justify-between text-sm">
+                                <span className="text-slate-500">Deductions</span>
+                                <span className="font-medium text-red-500">-{salary.ded}</span>
+                              </div>
+                              <div className="pt-2 mt-2 border-t border-violet-200/70 dark:border-dark-700 flex justify-between text-base font-bold">
+                                <span className="text-slate-900 dark:text-white">Net Pay</span>
+                                <span className="text-violet-600 dark:text-violet-400">{salary.net}</span>
+                              </div>
+                            </div>
+
+                            <button
+                              onClick={() => handleSalaryAction(salary)}
+                              className="w-full py-2.5 rounded-xl font-semibold text-sm transition-all duration-200 flex items-center justify-center gap-2 bg-violet-50 dark:bg-violet-900/20 text-violet-700 dark:text-violet-300 hover:bg-violet-600 hover:text-white hover:-translate-y-0.5 hover:shadow-md hover:shadow-violet-500/25 active:scale-95">
+                              {salary.status === 'Paid' ? (
+                                <>
+                                  <Download size={16} />
+                                  <span>Download Slip</span>
+                                </>
+                              ) : (
+                                <>
+                                  <CheckCircle2 size={16} />
+                                  <span>Mark as Paid</span>
+                                </>
+                              )}
+                            </button>
+                            <button
+                              onClick={() => setDeleteConfirmId(salary.id)}
+                              className="w-full mt-2 py-2.5 rounded-xl font-semibold text-sm transition-all duration-200 flex items-center justify-center gap-2 bg-red-50 dark:bg-red-900/20 text-red-500 hover:bg-red-500 hover:text-white hover:-translate-y-0.5 active:scale-95 hover-trash-wiggle"
+                            >
+                              <Trash2 size={16} />
+                              <span>Remove</span>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
                   </div>
-
-                  <button
-                    onClick={() => handleSalaryAction(salary)}
-                    className="w-full py-2.5 rounded-xl font-semibold text-sm transition-all duration-200 flex items-center justify-center gap-2 bg-violet-50 dark:bg-violet-900/20 text-violet-700 dark:text-violet-300 hover:bg-violet-600 hover:text-white hover:-translate-y-0.5 hover:shadow-md hover:shadow-violet-500/25 active:scale-95">
-                    {salary.status === 'Paid' ? (
-                      <>
-                        <Download size={16} />
-                        <span>Download Slip</span>
-                      </>
-                    ) : (
-                      <>
-                        <CheckCircle2 size={16} />
-                        <span>Mark as Paid</span>
-                      </>
-                    )}
-                  </button>
-                  <button
-                    onClick={() => setDeleteConfirmId(salary.id)}
-                    className="w-full mt-2 py-2.5 rounded-xl font-semibold text-sm transition-all duration-200 flex items-center justify-center gap-2 bg-red-50 dark:bg-red-900/20 text-red-500 hover:bg-red-500 hover:text-white hover:-translate-y-0.5 active:scale-95 hover-trash-wiggle"
-                  >
-                    <Trash2 size={16} />
-                    <span>Remove</span>
-                  </button>
-                </div>
+                )}
               </div>
             </div>
-          ))}
+          </div>
         </div>
 
         {/* Process Salary Modal */}
         {isModalOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4 animate-fade-in">
-            <div className="bg-white dark:bg-dark-900 rounded-2xl shadow-xl w-full max-w-md overflow-hidden animate-scale-in">
-              <div className="p-5 border-b border-slate-100 dark:border-dark-800 flex justify-between items-center">
-                <h2 className="text-lg font-bold text-slate-800 dark:text-white">Process New Salary</h2>
+            <div className="animate-scale-in w-full max-w-md">
+              <div className="group/modal p-[1.5px] rounded-[25.5px] animated-violet-border shadow-2xl shadow-violet-500/20">
+                <div className="modal-animated-bg rounded-[24px] w-full overflow-hidden">
+              <div className="p-5 border-b border-violet-100/80 dark:border-dark-800 flex justify-between items-center">
+                <div className="flex items-center gap-3">
+                  <div className="p-2 bg-violet-100 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400 group-hover/modal:bg-violet-600 group-hover/modal:text-white group-hover/modal:scale-110 group-hover/modal:-rotate-6 group-hover/modal:shadow-lg group-hover/modal:shadow-violet-500/30 rounded-xl transition-all duration-300">
+                    <Wallet size={20} className="animate-icon-float transition-colors duration-300" />
+                  </div>
+                  <h2 className="text-lg font-bold text-slate-800 dark:text-white">Process New Salary</h2>
+                </div>
                 <button onClick={() => { setIsModalOpen(false); setFormError(''); }} className="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-500/15 hover:rotate-90 hover:scale-110 active:scale-90 transition-all duration-300">
                   <X size={20} />
                 </button>
@@ -468,43 +489,49 @@ export default function Salaries() {
                   <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Category</label>
                   <input
                     type="text"
-                    className="input-field"
+                    placeholder="e.g. Full-time Trainer, Visiting Faculty..."
+                    className="input-field bg-white dark:bg-dark-900 border-[1.5px] border-violet-300/90 dark:border-violet-500/30 hover:border-violet-400 focus:border-violet-500 placeholder-slate-400"
                     value={newSalary.category || ''}
                     onChange={(e) => setNewSalary({ ...newSalary, category: e.target.value })}
                   />
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Trainer Name</label>
-                  <input type="text" className="input-field" value={newSalary.trainer} onChange={(e) => setNewSalary({ ...newSalary, trainer: e.target.value })} />
+                  <input type="text" placeholder="e.g. Amit Kumar" className="input-field bg-white dark:bg-dark-900 border-[1.5px] border-violet-300/90 dark:border-violet-500/30 hover:border-violet-400 focus:border-violet-500 placeholder-slate-400" value={newSalary.trainer} onChange={(e) => setNewSalary({ ...newSalary, trainer: e.target.value })} />
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Month & Year</label>
-                    <input type="text" className="input-field" value={newSalary.month} onChange={(e) => setNewSalary({ ...newSalary, month: e.target.value })} />
+                    <input type="text" placeholder="e.g. Jul 2026" className="input-field bg-white dark:bg-dark-900 border-[1.5px] border-violet-300/90 dark:border-violet-500/30 hover:border-violet-400 focus:border-violet-500 placeholder-slate-400" value={newSalary.month} onChange={(e) => setNewSalary({ ...newSalary, month: e.target.value })} />
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Base Salary (₹)</label>
-                    <input type="text" className="input-field" value={newSalary.base} onChange={(e) => setNewSalary({ ...newSalary, base: e.target.value })} />
+                    <input type="text" placeholder="e.g. 40000" className="input-field bg-white dark:bg-dark-900 border-[1.5px] border-violet-300/90 dark:border-violet-500/30 hover:border-violet-400 focus:border-violet-500 placeholder-slate-400" value={newSalary.base} onChange={(e) => setNewSalary({ ...newSalary, base: e.target.value })} />
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Bonus (₹)</label>
-                    <input type="text" className="input-field" value={newSalary.bonus} onChange={(e) => setNewSalary({ ...newSalary, bonus: e.target.value })} />
+                    <input type="text" placeholder="e.g. 5000" className="input-field bg-white dark:bg-dark-900 border-[1.5px] border-violet-300/90 dark:border-violet-500/30 hover:border-violet-400 focus:border-violet-500 placeholder-slate-400" value={newSalary.bonus} onChange={(e) => setNewSalary({ ...newSalary, bonus: e.target.value })} />
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Deductions (₹)</label>
-                    <input type="text" className="input-field" value={newSalary.ded} onChange={(e) => setNewSalary({ ...newSalary, ded: e.target.value })} />
+                    <input type="text" placeholder="e.g. 0" className="input-field bg-white dark:bg-dark-900 border-[1.5px] border-violet-300/90 dark:border-violet-500/30 hover:border-violet-400 focus:border-violet-500 placeholder-slate-400" value={newSalary.ded} onChange={(e) => setNewSalary({ ...newSalary, ded: e.target.value })} />
                   </div>
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Status</label>
-                  <select className="input-field py-2" value={newSalary.status} onChange={(e) => setNewSalary({ ...newSalary, status: e.target.value })}>
+                  <select className="input-field bg-white dark:bg-dark-900 border-[1.5px] border-violet-300/90 dark:border-violet-500/30 hover:border-violet-400 focus:border-violet-500 py-2" value={newSalary.status} onChange={(e) => setNewSalary({ ...newSalary, status: e.target.value })}>
                     <option value="Paid">Paid</option>
                     <option value="Pending">Pending</option>
                   </select>
                 </div>
-                <button onClick={handleProcessSalary} className="btn-primary w-full mt-2 py-2.5 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-violet-500/35 active:translate-y-0 active:scale-[0.98] transition-all duration-300">Process Salary</button>
+                <button onClick={handleProcessSalary} className="group/save btn-primary w-full mt-2 py-2.5 flex items-center justify-center gap-2 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-violet-500/35 active:translate-y-0 active:scale-[0.98] transition-all duration-300">
+                  <Save size={18} className="transition-transform duration-200 group-hover/save:scale-110" />
+                  <span>Process Salary</span>
+                </button>
+              </div>
+                </div>
               </div>
             </div>
           </div>

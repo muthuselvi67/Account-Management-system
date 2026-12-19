@@ -1,23 +1,6 @@
-<<<<<<< HEAD
-import {
-  Menu,
-  ArrowLeft,
-  Search,
-  Sun,
-  Moon,
-  LogOut,
-  User,
-  Settings,
-  Lock,
-  X,
-  Loader2,
-  Upload
-} from 'lucide-react';
-
-=======
 import { Menu, ArrowLeft, Sun, Moon, LogOut, User, Settings, Lock, X, Loader2, Upload } from 'lucide-react';
->>>>>>> 5db2cfd (Update project)
 import { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { useNavigate, useLocation } from 'react-router-dom';
 
 export default function Topbar({
@@ -30,11 +13,6 @@ export default function Topbar({
   const [showProfileModal, setShowProfileModal] = useState(false);
   const [isEditingProfile, setIsEditingProfile] = useState(false);
   const [isSavingProfile, setIsSavingProfile] = useState(false);
-<<<<<<< HEAD
-  const [searchQuery, setSearchQuery] = useState('');
-
-=======
->>>>>>> 5db2cfd (Update project)
   const [profileData, setProfileData] = useState({
     email: '',
     employeeId: '',
@@ -345,17 +323,7 @@ export default function Topbar({
 
   return (
     <>
-<<<<<<< HEAD
-      {/* ============================== */}
-      {/* TOPBAR */}
-      {/* ============================== */}
-
-      <header className="h-20 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md border-b border-slate-200 dark:border-dark-700 px-6 flex items-center justify-between sticky top-0 z-30">
-
-        {/* Left */}
-=======
       <header className="h-20 bg-white/90 dark:bg-[#0d121f]/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800/80 px-6 flex items-center justify-between sticky top-0 z-30">
->>>>>>> 5db2cfd (Update project)
         <div className="flex items-center gap-2 sm:gap-4">
 
           {/* Back */}
@@ -388,47 +356,8 @@ export default function Topbar({
           </div>
         </div>
 
-<<<<<<< HEAD
-        {/* ============================== */}
-        {/* SEARCH */}
-        {/* ============================== */}
-
-        <div className="hidden md:flex flex-1 max-w-md mx-6 relative">
-
-          <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-            <Search size={17} />
-          </div>
-
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search anything..."
-            className="w-full pl-10 pr-4 py-2.5 bg-slate-100 dark:bg-dark-800 border border-slate-200 dark:border-dark-700 rounded-xl text-sm text-slate-700 dark:text-slate-300 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition-all"
-          />
-
-          {searchQuery && (
-            <button
-              onClick={() => setSearchQuery('')}
-              className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600"
-            >
-              <X size={16} />
-            </button>
-          )}
-        </div>
-
-        {/* ============================== */}
-        {/* RIGHT SIDE */}
-        {/* ============================== */}
-
-        <div className="flex items-center gap-4">
-
-          {/* Theme */}
-          <button
-=======
         <div className="flex items-center gap-3">
           <button 
->>>>>>> 5db2cfd (Update project)
             onClick={toggleTheme}
             className="group/theme p-2.5 text-slate-500 hover:text-violet-600 hover:bg-violet-100/80 dark:text-amber-400 dark:hover:bg-amber-500/15 hover:scale-110 active:scale-90 rounded-xl transition-all duration-300"
             title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
@@ -440,12 +369,7 @@ export default function Topbar({
             )}
           </button>
 
-<<<<<<< HEAD
-          <div className="flex items-center pl-4 border-l border-slate-200 dark:border-dark-700">
-
-=======
           <div className="flex items-center pl-4 border-l border-slate-200 dark:border-slate-800">
->>>>>>> 5db2cfd (Update project)
             <div className="relative profile-dropdown-container flex items-center">
 
               {/* Profile Button */}
@@ -453,12 +377,7 @@ export default function Topbar({
                 onClick={() => setIsProfileOpen(!isProfileOpen)}
                 className="group/profile flex items-center gap-3 px-2.5 py-1.5 rounded-xl hover:bg-violet-50 dark:hover:bg-violet-900/25 active:scale-95 transition-all duration-200 focus:outline-none"
               >
-<<<<<<< HEAD
-                <div className="w-10 h-10 rounded-full bg-slate-100 dark:bg-dark-800 flex items-center justify-center text-slate-500 flex-shrink-0 overflow-hidden">
-
-=======
                 <div className="w-10 h-10 rounded-full bg-violet-100/80 dark:bg-slate-800 text-violet-600 dark:text-violet-400 group-hover/profile:bg-violet-600 group-hover/profile:text-white group-hover/profile:scale-105 group-hover/profile:shadow-md group-hover/profile:shadow-violet-500/30 flex items-center justify-center flex-shrink-0 overflow-hidden transition-all duration-300">
->>>>>>> 5db2cfd (Update project)
                   {profileData.avatar ? (
                     <img
                       src={profileData.avatar}
@@ -483,18 +402,9 @@ export default function Topbar({
               {/* ============================== */}
 
               {isProfileOpen && (
-<<<<<<< HEAD
-                <div className="absolute right-0 top-full mt-3 w-64 bg-white dark:bg-zinc-950 rounded-2xl shadow-xl border border-slate-100 dark:border-dark-700 overflow-hidden animate-fade-in z-50">
-
-                  <div className="p-5 flex items-center gap-3 border-b border-slate-100 dark:border-dark-800">
-
-                    <div className="w-12 h-12 rounded-full bg-slate-100 dark:bg-dark-800 flex items-center justify-center text-slate-500 flex-shrink-0 overflow-hidden">
-
-=======
                 <div className="absolute right-0 top-full mt-3 w-64 bg-white dark:bg-[#131826] rounded-2xl shadow-xl shadow-slate-200/50 dark:shadow-black/50 border border-violet-100 dark:border-slate-800 overflow-hidden animate-scale-in z-50">
                   <div className="p-5 flex items-center gap-3 border-b border-slate-100 dark:border-slate-800">
                     <div className="w-12 h-12 rounded-full bg-violet-100 dark:bg-violet-900/30 flex items-center justify-center text-violet-600 dark:text-violet-400 flex-shrink-0 overflow-hidden">
->>>>>>> 5db2cfd (Update project)
                       {profileData.avatar ? (
                         <img
                           src={profileData.avatar}
@@ -531,50 +441,8 @@ export default function Topbar({
                       <span>My Profile</span>
                     </button>
 
-                    {/* Settings */}
-                    <button
-<<<<<<< HEAD
-                      onClick={() => {
-                        openSettings();
-                        setIsProfileOpen(false);
-                      }}
-                      className="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-dark-800 rounded-xl transition-colors"
-=======
-                      onClick={() => { openSettings(); setIsProfileOpen(false); }}
-                      className="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-violet-700 dark:hover:text-violet-300 hover:bg-violet-50 dark:hover:bg-violet-900/20 hover:translate-x-1 rounded-xl transition-all duration-200"
->>>>>>> 5db2cfd (Update project)
-                    >
-                      <Settings size={18} className="text-violet-500" />
-                      <span>Settings</span>
-                    </button>
-
-                    {/* Change Password */}
-                    <button
-<<<<<<< HEAD
-                      onClick={() => {
-                        openSettings();
-                        setIsProfileOpen(false);
-                      }}
-                      className="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-dark-800 rounded-xl transition-colors"
-=======
-                      onClick={() => { openSettings(); setIsProfileOpen(false); }}
-                      className="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-violet-700 dark:hover:text-violet-300 hover:bg-violet-50 dark:hover:bg-violet-900/20 hover:translate-x-1 rounded-xl transition-all duration-200"
->>>>>>> 5db2cfd (Update project)
-                    >
-                      <Lock size={18} className="text-violet-500" />
-                      <span>Change Password</span>
-                    </button>
-
                   </div>
 
-<<<<<<< HEAD
-                  {/* Logout */}
-                  <div className="p-2 border-t border-slate-100 dark:border-dark-800">
-
-                    <button
-                      onClick={handleLogout}
-                      className="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 rounded-xl transition-colors"
-=======
                   <div className="p-2 border-t border-slate-100 dark:border-slate-800">
                     <button
                       onClick={() => {
@@ -582,7 +450,6 @@ export default function Topbar({
                         navigate('/login');
                       }}
                       className="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-red-500 hover:bg-red-500 hover:text-white hover:translate-x-1 rounded-xl transition-all duration-200"
->>>>>>> 5db2cfd (Update project)
                     >
                       <LogOut size={18} />
                       <span>Logout</span>
@@ -597,16 +464,11 @@ export default function Topbar({
 
             {/* Sign Out */}
             <button
-<<<<<<< HEAD
-              onClick={handleLogout}
-              className="ml-4 p-2 text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 rounded-xl transition-colors"
-=======
               onClick={() => {
                 localStorage.removeItem('userRole');
                 navigate('/login');
               }}
               className="group/logout ml-3 p-2.5 text-red-500 bg-red-50/70 dark:bg-red-500/10 hover:bg-red-500 hover:text-white hover:scale-110 hover:shadow-md hover:shadow-red-500/25 active:scale-90 rounded-xl transition-all duration-200"
->>>>>>> 5db2cfd (Update project)
               title="Sign out"
             >
               <LogOut size={20} className="transition-transform duration-200 group-hover/logout:translate-x-0.5" />
@@ -620,10 +482,10 @@ export default function Topbar({
       {/* PROFILE MODAL */}
       {/* ============================== */}
 
-      {showProfileModal && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-md animate-in fade-in duration-300">
+      {showProfileModal && createPortal(
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-md animate-fade-in">
 
-          <div className="bg-white dark:bg-zinc-950 rounded-[2rem] shadow-2xl w-full max-w-xl overflow-hidden flex flex-col border border-white/20 dark:border-white/5 transform transition-all animate-in zoom-in-95 duration-300">
+          <div className="bg-white dark:bg-zinc-950 rounded-[2rem] shadow-2xl w-full max-w-xl overflow-hidden flex flex-col border border-violet-200/70 dark:border-violet-500/20 transform transition-all animate-scale-in">
 
             {/* Header */}
             <div className="relative h-32 bg-gradient-to-r from-violet-500 to-fuchsia-500">
@@ -752,7 +614,7 @@ export default function Topbar({
                     ) : (
 
                       <p className="text-sm font-semibold text-slate-800 dark:text-white truncate">
-                        {profileData.email}
+                        {profileData.email || 'admin@learnlike.in'}
                       </p>
 
                     )}
@@ -784,7 +646,7 @@ export default function Topbar({
                     ) : (
 
                       <p className="text-sm font-semibold text-slate-800 dark:text-white">
-                        {profileData.employeeId}
+                        {profileData.employeeId || 'EMP-001'}
                       </p>
 
                     )}
@@ -816,7 +678,7 @@ export default function Topbar({
                     ) : (
 
                       <p className="text-sm font-semibold text-slate-800 dark:text-white">
-                        {profileData.department}
+                        {profileData.department || 'Administration'}
                       </p>
 
                     )}
@@ -848,7 +710,7 @@ export default function Topbar({
                     ) : (
 
                       <p className="text-sm font-semibold text-slate-800 dark:text-white">
-                        {profileData.position}
+                        {profileData.position || 'Chief Executive Officer'}
                       </p>
 
                     )}
@@ -908,7 +770,7 @@ export default function Topbar({
                     setEditingData(profileData);
                     setIsEditingProfile(true);
                   }}
-                  className="bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-100 px-8 py-2.5 rounded-xl font-semibold transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0"
+                  className="bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white px-8 py-2.5 rounded-xl font-semibold transition-all shadow-lg shadow-violet-500/30 hover:shadow-violet-500/45 hover:-translate-y-0.5 active:translate-y-0"
                 >
                   Edit Profile
                 </button>
@@ -918,7 +780,8 @@ export default function Topbar({
             </div>
 
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );

@@ -7,7 +7,12 @@ export default function ClientCommunications() {
   const [records, setRecords] = useState(() => {
     const saved = localStorage.getItem('clientCommunications');
     if (saved) {
-      try { return JSON.parse(saved); } catch (e) { return []; }
+      try {
+        const parsed = JSON.parse(saved);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
     }
     return [];
   });
@@ -59,13 +64,21 @@ export default function ClientCommunications() {
     if (!formData.clientName || !formData.subject) return;
 
     if (editingId) {
-      setRecords(prev => prev.map(r => r.id === editingId ? { ...r, ...formData } : r));
+      setRecords(prev => {
+        const next = prev.map(r => r.id === editingId ? { ...r, ...formData } : r);
+        localStorage.setItem('clientCommunications', JSON.stringify(next));
+        return next;
+      });
     } else {
       const newRecord = {
         id: Date.now().toString(),
         ...formData
       };
-      setRecords(prev => [newRecord, ...prev]);
+      setRecords(prev => {
+        const next = [newRecord, ...prev];
+        localStorage.setItem('clientCommunications', JSON.stringify(next));
+        return next;
+      });
     }
     
     setIsModalOpen(false);
@@ -84,7 +97,11 @@ export default function ClientCommunications() {
 
   const deleteRecord = (id) => {
     if(window.confirm('Are you sure you want to delete this record?')) {
-      setRecords(prev => prev.filter(r => r.id !== id));
+      setRecords(prev => {
+        const next = prev.filter(r => r.id !== id);
+        localStorage.setItem('clientCommunications', JSON.stringify(next));
+        return next;
+      });
     }
   };
 

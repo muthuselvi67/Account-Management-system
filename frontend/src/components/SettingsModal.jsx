@@ -15,6 +15,7 @@ import {
   Sliders,
 } from 'lucide-react';
 import { useState } from 'react';
+import { createPortal } from 'react-dom';
 
 const DEFAULT_PREFS = {
   currency: 'INR (₹)',
@@ -124,7 +125,7 @@ export default function SettingsModal({ isOpen, onClose, isDark, setIsDark }) {
     { id: 'data', label: 'Data & Backup', icon: Database },
   ];
 
-  return (
+  return createPortal(
     <div
       className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4 animate-fade-in"
       onClick={onClose}
@@ -133,16 +134,16 @@ export default function SettingsModal({ isOpen, onClose, isDark, setIsDark }) {
         className="w-full max-w-2xl p-[1.5px] rounded-2xl animated-violet-border shadow-2xl animate-scale-in"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="bg-white dark:bg-[#131826] rounded-[14.5px] overflow-hidden flex flex-col max-h-[88vh]">
+        <div className="modal-animated-bg rounded-[14.5px] overflow-hidden flex flex-col max-h-[88vh]">
           {/* Header */}
-          <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-800/80 flex justify-between items-center bg-violet-50/40 dark:bg-violet-950/20">
-            <div className="flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-violet-100 dark:bg-violet-900/40 text-violet-600 dark:text-violet-400">
+          <div className="px-6 py-4 border-b border-violet-200/60 dark:border-violet-500/20 flex justify-between items-center">
+            <div className="flex items-center gap-3.5">
+              <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-violet-600 to-indigo-600 text-white shadow-lg shadow-violet-500/30 flex items-center justify-center shrink-0">
                 <Settings size={20} className="animate-icon-float" />
               </div>
               <div>
                 <h2 className="text-lg font-bold text-slate-800 dark:text-white leading-tight">Settings & Preferences</h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400">Manage appearance, alerts, security, and system data</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Manage appearance, alerts, security, and system data</p>
               </div>
             </div>
             <button
@@ -239,7 +240,7 @@ export default function SettingsModal({ isOpen, onClose, isDark, setIsDark }) {
                       <div>
                         <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">Currency</label>
                         <select
-                          className="input-field text-sm"
+                          className="w-full px-3.5 py-2.5 bg-white dark:bg-dark-800 border-[1.5px] border-violet-300/90 dark:border-violet-500/40 hover:border-violet-400 focus:border-violet-600 focus:ring-2 focus:ring-violet-500/20 focus:outline-none rounded-xl text-sm text-slate-800 dark:text-white transition-all duration-200"
                           value={prefs.currency}
                           onChange={(e) => updatePref('currency', e.target.value)}
                         >
@@ -251,7 +252,7 @@ export default function SettingsModal({ isOpen, onClose, isDark, setIsDark }) {
                       <div>
                         <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">Date Format</label>
                         <select
-                          className="input-field text-sm"
+                          className="w-full px-3.5 py-2.5 bg-white dark:bg-dark-800 border-[1.5px] border-violet-300/90 dark:border-violet-500/40 hover:border-violet-400 focus:border-violet-600 focus:ring-2 focus:ring-violet-500/20 focus:outline-none rounded-xl text-sm text-slate-800 dark:text-white transition-all duration-200"
                           value={prefs.dateFormat}
                           onChange={(e) => updatePref('dateFormat', e.target.value)}
                         >
@@ -263,7 +264,7 @@ export default function SettingsModal({ isOpen, onClose, isDark, setIsDark }) {
                       <div>
                         <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">Financial Year</label>
                         <select
-                          className="input-field text-sm"
+                          className="w-full px-3.5 py-2.5 bg-white dark:bg-dark-800 border-[1.5px] border-violet-300/90 dark:border-violet-500/40 hover:border-violet-400 focus:border-violet-600 focus:ring-2 focus:ring-violet-500/20 focus:outline-none rounded-xl text-sm text-slate-800 dark:text-white transition-all duration-200"
                           value={prefs.financialYear}
                           onChange={(e) => updatePref('financialYear', e.target.value)}
                         >
@@ -275,7 +276,7 @@ export default function SettingsModal({ isOpen, onClose, isDark, setIsDark }) {
                       <div>
                         <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">Default GST Rate (%)</label>
                         <select
-                          className="input-field text-sm"
+                          className="w-full px-3.5 py-2.5 bg-white dark:bg-dark-800 border-[1.5px] border-violet-300/90 dark:border-violet-500/40 hover:border-violet-400 focus:border-violet-600 focus:ring-2 focus:ring-violet-500/20 focus:outline-none rounded-xl text-sm text-slate-800 dark:text-white transition-all duration-200"
                           value={prefs.defaultGstRate}
                           onChange={(e) => updatePref('defaultGstRate', e.target.value)}
                         >
@@ -359,7 +360,7 @@ export default function SettingsModal({ isOpen, onClose, isDark, setIsDark }) {
                         placeholder="Enter current password"
                         value={currentPassword}
                         onChange={(e) => setCurrentPassword(e.target.value)}
-                        className="input-field pr-10"
+                        className="w-full pl-3.5 pr-10 py-2.5 bg-white dark:bg-dark-800 border-[1.5px] border-violet-300/90 dark:border-violet-500/40 hover:border-violet-400 focus:border-violet-600 focus:ring-2 focus:ring-violet-500/20 focus:outline-none rounded-xl text-sm text-slate-800 dark:text-white transition-all duration-200"
                       />
                       <button
                         type="button"
@@ -377,7 +378,7 @@ export default function SettingsModal({ isOpen, onClose, isDark, setIsDark }) {
                         placeholder="At least 6 characters"
                         value={newPassword}
                         onChange={(e) => setNewPassword(e.target.value)}
-                        className="input-field pr-10"
+                        className="w-full pl-3.5 pr-10 py-2.5 bg-white dark:bg-dark-800 border-[1.5px] border-violet-300/90 dark:border-violet-500/40 hover:border-violet-400 focus:border-violet-600 focus:ring-2 focus:ring-violet-500/20 focus:outline-none rounded-xl text-sm text-slate-800 dark:text-white transition-all duration-200"
                       />
                       <button
                         type="button"
@@ -395,7 +396,7 @@ export default function SettingsModal({ isOpen, onClose, isDark, setIsDark }) {
                         placeholder="Re-enter new password"
                         value={confirmPassword}
                         onChange={(e) => setConfirmPassword(e.target.value)}
-                        className="input-field pr-10"
+                        className="w-full pl-3.5 pr-10 py-2.5 bg-white dark:bg-dark-800 border-[1.5px] border-violet-300/90 dark:border-violet-500/40 hover:border-violet-400 focus:border-violet-600 focus:ring-2 focus:ring-violet-500/20 focus:outline-none rounded-xl text-sm text-slate-800 dark:text-white transition-all duration-200"
                       />
                       <button
                         type="button"
@@ -476,6 +477,7 @@ export default function SettingsModal({ isOpen, onClose, isDark, setIsDark }) {
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

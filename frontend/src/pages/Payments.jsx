@@ -167,7 +167,7 @@ export default function Payments() {
           onClick={() => setStatusFilter('All')}
           className="animate-fade-in-up anim-delay-100 text-left w-full cursor-pointer"
         >
-          <div className={`p-[1.5px] rounded-2xl animated-violet-border shadow-sm hover:shadow-xl hover:shadow-violet-500/15 hover:-translate-y-1 active:scale-[0.98] transition-all duration-300 group h-full ${statusFilter === 'All' ? 'ring-2 ring-violet-500/50 ring-offset-2 dark:ring-offset-zinc-950' : ''}`}>
+          <div className="p-[1.5px] rounded-2xl animated-violet-border shadow-sm hover:shadow-xl hover:shadow-violet-500/15 hover:-translate-y-1 active:scale-[0.98] transition-all duration-300 group h-full">
             <div className="rounded-[14.5px] bg-white dark:bg-zinc-900 p-5 flex items-center gap-4 h-full">
               <div className={`w-12 h-12 rounded-xl flex items-center justify-center transition-all duration-300 shrink-0 ${statusFilter === 'All' ? 'bg-violet-600 text-white shadow-lg shadow-violet-500/35' : 'bg-violet-100/80 dark:bg-violet-500/20 text-violet-600 dark:text-violet-400 group-hover:bg-violet-600 group-hover:text-white group-hover:shadow-lg group-hover:shadow-violet-500/35'} group-hover:scale-110 group-hover:-rotate-6`}>
                 <IndianRupee size={22} className="animate-icon-float transition-colors duration-300" />
@@ -185,7 +185,7 @@ export default function Payments() {
           onClick={() => setStatusFilter(statusFilter === 'Completed' ? 'All' : 'Completed')}
           className="animate-fade-in-up anim-delay-200 text-left w-full cursor-pointer"
         >
-          <div className={`p-[1.5px] rounded-2xl animated-emerald-border shadow-sm hover:shadow-xl hover:shadow-emerald-500/15 hover:-translate-y-1 active:scale-[0.98] transition-all duration-300 group h-full ${statusFilter === 'Completed' ? 'ring-2 ring-emerald-500/50 ring-offset-2 dark:ring-offset-zinc-950' : ''}`}>
+          <div className="p-[1.5px] rounded-2xl animated-emerald-border shadow-sm hover:shadow-xl hover:shadow-emerald-500/15 hover:-translate-y-1 active:scale-[0.98] transition-all duration-300 group h-full">
             <div className="rounded-[14.5px] bg-white dark:bg-zinc-900 p-5 flex items-center gap-4 h-full">
               <div className={`w-12 h-12 rounded-xl flex items-center justify-center transition-all duration-300 shrink-0 ${statusFilter === 'Completed' ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-500/35' : 'bg-emerald-100/80 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 group-hover:bg-emerald-600 group-hover:text-white group-hover:shadow-lg group-hover:shadow-emerald-500/35'} group-hover:scale-110 group-hover:-rotate-6`}>
                 <CheckCircle2 size={22} className="animate-icon-float transition-colors duration-300" />
@@ -203,7 +203,7 @@ export default function Payments() {
           onClick={() => setStatusFilter(statusFilter === 'Pending' ? 'All' : 'Pending')}
           className="animate-fade-in-up anim-delay-300 text-left w-full cursor-pointer"
         >
-          <div className={`p-[1.5px] rounded-2xl animated-amber-border shadow-sm hover:shadow-xl hover:shadow-amber-500/15 hover:-translate-y-1 active:scale-[0.98] transition-all duration-300 group h-full ${statusFilter === 'Pending' ? 'ring-2 ring-amber-500/50 ring-offset-2 dark:ring-offset-zinc-950' : ''}`}>
+          <div className="p-[1.5px] rounded-2xl animated-amber-border shadow-sm hover:shadow-xl hover:shadow-amber-500/15 hover:-translate-y-1 active:scale-[0.98] transition-all duration-300 group h-full">
             <div className="rounded-[14.5px] bg-white dark:bg-zinc-900 p-5 flex items-center gap-4 h-full">
               <div className={`w-12 h-12 rounded-xl flex items-center justify-center transition-all duration-300 shrink-0 ${statusFilter === 'Pending' ? 'bg-amber-500 text-white shadow-lg shadow-amber-500/35' : 'bg-amber-100/80 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 group-hover:bg-amber-500 group-hover:text-white group-hover:shadow-lg group-hover:shadow-amber-500/35'} group-hover:scale-110 group-hover:-rotate-6`}>
                 <Clock size={22} className="animate-icon-float transition-colors duration-300" />
